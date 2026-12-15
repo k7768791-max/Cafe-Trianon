@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-cream-100 text-cocoa-800 font-sans antialiased;
+    background-image:
+      radial-gradient(circle at 10% 10%, rgba(246, 211, 218, 0.55), transparent 40%),
+      radial-gradient(circle at 90% 20%, rgba(207, 230, 219, 0.55), transparent 40%),
+      radial-gradient(circle at 50% 100%, rgba(232, 210, 155, 0.35), transparent 45%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 { @apply font-display; }
+  ::selection { @apply bg-blush-300 text-cocoa-900; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-gold-400/60 rounded-full; }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/40 backdrop-blur-xl border border-white/60 shadow-glass;
+  }
+  .glass-strong {
+    @apply bg-white/70 backdrop-blur-2xl border border-white/70 shadow-glass;
+  }
+  .glass-dark {
+    @apply bg-cocoa-900/40 backdrop-blur-xl border border-white/15 text-cream-50;
+  }
+  .gold-text {
+    background: linear-gradient(110deg, #a17a2e 0%, #e8d29b 30%, #c49a45 50%, #f1dfae 70%, #7d5d22 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    @apply animate-shimmer;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-gold {
+    @apply btn text-white shadow-lg hover:shadow-glow;
+    background: linear-gradient(135deg, #d9b86c, #c49a45 50%, #a17a2e);
+  }
+  .btn-blush {
+    @apply btn bg-blush-500 text-white hover:bg-blush-600 shadow-lg shadow-blush-500/20;
+  }
+  .btn-ghost {
+    @apply btn glass text-cocoa-800 hover:bg-white/70;
+  }
+  .input {
+    @apply w-full rounded-2xl bg-white/60 border border-white/80 px-4 py-3 text-cocoa-800 placeholder-cocoa-700/40 outline-none transition focus:border-gold-400 focus:ring-4 focus:ring-gold-300/30 backdrop-blur;
+  }
+  .label {
+    @apply block text-xs font-semibold uppercase tracking-[0.15em] text-cocoa-700/70 mb-2;
+  }
+  .section-title {
+    @apply font-display text-4xl md:text-5xl text-cocoa-900;
+  }
+  .eyebrow {
+    @apply font-script text-3xl text-gold-600;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium;
+  }
+}
+
+/* floating label inputs used on auth pages */
+.float-field { position: relative; }
+.float-field input {
+  @apply w-full rounded-2xl bg-white/15 border border-white/40 px-4 pt-6 pb-2 text-white outline-none transition backdrop-blur-md;
+}
+.float-field input:focus { @apply border-gold-300 bg-white/25 ring-4 ring-gold-300/20; }
+.float-field label {
+  @apply absolute left-4 top-4 text-white/70 text-sm pointer-events-none transition-all duration-200;
+}
+.float-field input:focus + label,
+.float-field input:not(:placeholder-shown) + label {
+  @apply top-1.5 text-[11px] tracking-wider uppercase text-gold-300;
+}
+
+.marble {
+  background-color: #fbf6ee;
+  background-image:
+    linear-gradient(115deg, transparent 40%, rgba(196, 154, 69, 0.08) 41%, transparent 43%),
+    linear-gradient(65deg, transparent 60%, rgba(201, 106, 131, 0.07) 61%, transparent 63%);
+}
