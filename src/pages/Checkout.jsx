@@ -82,7 +82,7 @@ export default function Checkout() {
             <motion.span
               key={i}
               className="absolute h-2 w-2 rounded-full"
-              style={{ left: '50%', top: '30%', background: ['#c49a45', '#5daf80', '#94ceaa'][i % 3] }}
+              style={{ left: '50%', top: '30%', background: ['#c49a45', '#e08fa3', '#7fb79f'][i % 3] }}
               initial={{ x: 0, y: 0, opacity: 1 }}
               animate={{ x: Math.cos((i / 18) * Math.PI * 2) * 180, y: Math.sin((i / 18) * Math.PI * 2) * 140, opacity: 0 }}
               transition={{ duration: 1.4, ease: 'easeOut', delay: 0.3 }}
@@ -92,13 +92,13 @@ export default function Checkout() {
             initial={{ scale: 0, rotate: -90 }}
             animate={{ scale: 1, rotate: 0 }}
             transition={{ type: 'spring', stiffness: 200, damping: 12, delay: 0.2 }}
-            className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-leaf-400 to-leaf-600 text-white shadow-glow"
+            className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-white shadow-glow"
           >
             <Check size={40} />
           </motion.div>
           <p className="mt-6 font-script text-4xl text-gold-600">Merci beaucoup!</p>
-          <h1 className="font-display text-3xl text-forest-900">Your order is placed</h1>
-          <p className="mt-3 font-serif text-xl text-forest-700/80">
+          <h1 className="font-display text-3xl text-cocoa-900">Your order is placed</h1>
+          <p className="mt-3 font-serif text-xl text-cocoa-700/80">
             Order <b>#{placed.id.slice(-6).toUpperCase()}</b> · {formatBHD(placed.total)}. You can follow its status live in “My orders”.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -113,9 +113,9 @@ export default function Checkout() {
   if (!items.length) {
     return (
       <PageTransition className="flex min-h-[80vh] flex-col items-center justify-center px-6 pt-28 text-center">
-        <div className="rounded-full bg-leaf-100 p-6 text-leaf-500"><ShoppingBag size={44} /></div>
+        <div className="rounded-full bg-blush-100 p-6 text-blush-500"><ShoppingBag size={44} /></div>
         <h1 className="mt-6 font-display text-3xl">Your bag is empty</h1>
-        <p className="mt-2 font-serif text-xl text-forest-700/70">Add a few treats from the menu to check out.</p>
+        <p className="mt-2 font-serif text-xl text-cocoa-700/70">Add a few treats from the menu to check out.</p>
         <Link to="/menu" className="btn-gold mt-6">Browse the menu</Link>
       </PageTransition>
     );
@@ -142,9 +142,9 @@ export default function Checkout() {
                   className={`relative rounded-2xl border p-4 text-left transition ${type === id ? 'border-gold-400 bg-white/80' : 'border-white/70 bg-white/30 hover:bg-white/50'}`}
                 >
                   {type === id && <motion.span layoutId="type-ring" className="absolute inset-0 rounded-2xl ring-2 ring-gold-400" />}
-                  <Icon className={type === id ? 'text-gold-600' : 'text-forest-700/60'} />
+                  <Icon className={type === id ? 'text-gold-600' : 'text-cocoa-700/60'} />
                   <p className="mt-2 font-semibold">{label}</p>
-                  <p className="text-xs text-forest-700/60">{hint}</p>
+                  <p className="text-xs text-cocoa-700/60">{hint}</p>
                 </button>
               ))}
             </div>
@@ -201,7 +201,7 @@ export default function Checkout() {
                 </label>
               ))}
             </div>
-            <p className="mt-3 text-xs text-forest-700/60">Demo project: no real payment is taken.</p>
+            <p className="mt-3 text-xs text-cocoa-700/60">Demo project: no real payment is taken.</p>
           </section>
         </div>
 
@@ -213,23 +213,23 @@ export default function Checkout() {
                 <SmartImage src={i.imageUrl || imageOf(i.id)} alt={i.name} className="h-14 w-14 shrink-0 rounded-xl" />
                 <div className="flex-1">
                   <p className="text-sm font-medium leading-tight">{i.name}</p>
-                  <div className="mt-1 flex items-center gap-2 text-xs text-forest-700/60">
-                    <button type="button" onClick={() => setQty(i.id, i.qty - 1)} className="rounded-full bg-leaf-100 px-2">−</button>
+                  <div className="mt-1 flex items-center gap-2 text-xs text-cocoa-700/60">
+                    <button type="button" onClick={() => setQty(i.id, i.qty - 1)} className="rounded-full bg-blush-100 px-2">−</button>
                     {i.qty}
-                    <button type="button" onClick={() => setQty(i.id, i.qty + 1)} className="rounded-full bg-leaf-100 px-2">+</button>
+                    <button type="button" onClick={() => setQty(i.id, i.qty + 1)} className="rounded-full bg-blush-100 px-2">+</button>
                   </div>
                 </div>
                 <p className="text-sm font-semibold">{formatBHD(i.price * i.qty)}</p>
               </li>
             ))}
           </ul>
-          <div className="mt-6 space-y-2 border-t border-forest-800/10 pt-4 text-sm">
+          <div className="mt-6 space-y-2 border-t border-cocoa-800/10 pt-4 text-sm">
             <div className="flex justify-between"><span>Subtotal</span><span>{formatBHD(subtotal)}</span></div>
             <div className="flex justify-between"><span>Delivery</span><span>{fee ? formatBHD(fee) : 'Free'}</span></div>
-            <div className="flex justify-between text-forest-700/60"><span>Includes VAT (10%)</span><span>{formatBHD(vat)}</span></div>
+            <div className="flex justify-between text-cocoa-700/60"><span>Includes VAT (10%)</span><span>{formatBHD(vat)}</span></div>
             <div className="flex items-end justify-between pt-2">
               <span className="font-serif text-xl">Total</span>
-              <motion.span key={total} initial={{ scale: 1.15 }} animate={{ scale: 1 }} className="font-display text-3xl text-forest-900">
+              <motion.span key={total} initial={{ scale: 1.15 }} animate={{ scale: 1 }} className="font-display text-3xl text-cocoa-900">
                 {formatBHD(total)}
               </motion.span>
             </div>

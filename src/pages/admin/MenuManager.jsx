@@ -28,7 +28,7 @@ function Toggle({ checked, onChange, label }) {
       aria-checked={checked}
       aria-label={label}
       onClick={() => onChange(!checked)}
-      className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${checked ? 'bg-sage-400' : 'bg-forest-800/20'}`}
+      className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${checked ? 'bg-sage-400' : 'bg-cocoa-800/20'}`}
     >
       <motion.span layout transition={{ type: 'spring', stiffness: 600, damping: 30 }} className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow ${checked ? 'right-1' : 'left-1'}`} />
     </button>
@@ -100,7 +100,7 @@ function ItemForm({ initial, onCancel, onSaved }) {
           {form.imageUrl ? (
             <SmartImage src={form.imageUrl} alt="Preview" className="absolute inset-0" />
           ) : (
-            <div className="text-center text-forest-700/60">
+            <div className="text-center text-cocoa-700/60">
               <ImagePlus className="mx-auto" />
               <p className="mt-2 text-xs">Click or drop an image</p>
             </div>
@@ -109,7 +109,7 @@ function ItemForm({ initial, onCancel, onSaved }) {
             <div className="absolute inset-0 flex items-center justify-center bg-white/70"><Loader2 className="animate-spin text-gold-600" /></div>
           )}
           {form.imageUrl && !uploading && (
-            <div className="absolute inset-0 flex items-center justify-center bg-forest-900/40 text-sm text-white opacity-0 transition group-hover:opacity-100">Change photo</div>
+            <div className="absolute inset-0 flex items-center justify-center bg-cocoa-900/40 text-sm text-white opacity-0 transition group-hover:opacity-100">Change photo</div>
           )}
         </div>
         <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => upload(e.target.files?.[0])} />
@@ -119,7 +119,7 @@ function ItemForm({ initial, onCancel, onSaved }) {
           value={form.imageUrl.startsWith('data:') ? '' : form.imageUrl}
           onChange={set('imageUrl')}
         />
-        <p className="mt-2 text-[11px] leading-snug text-forest-700/60">
+        <p className="mt-2 text-[11px] leading-snug text-cocoa-700/60">
           {form.imageUrl.startsWith('data:')
             ? 'Uploaded photo is compressed and stored as text on the item. No Firebase Storage needed.'
             : 'Uploads are compressed and stored as text in Firestore. You can also put a file in public/images/menu and type its path.'}
@@ -234,13 +234,13 @@ export default function MenuManager() {
         <div className="flex w-full gap-1 overflow-x-auto [scrollbar-width:none] 2xl:w-auto">
           {[{ id: 'all', label: 'All', icon: '✨' }, ...CATEGORIES].map((c) => (
             <button key={c.id} onClick={() => setCat(c.id)} className={`relative shrink-0 rounded-full px-4 py-2 text-sm font-medium ${cat === c.id ? 'text-white' : 'hover:bg-white/60'}`}>
-              {cat === c.id && <motion.span layoutId="admin-cat" className="absolute inset-0 rounded-full bg-forest-800" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
+              {cat === c.id && <motion.span layoutId="admin-cat" className="absolute inset-0 rounded-full bg-cocoa-800" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
               <span className="relative">{c.icon} {c.label}</span>
             </button>
           ))}
         </div>
         <div className="relative min-w-[200px] flex-1">
-          <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-forest-700/50" />
+          <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-cocoa-700/50" />
           <input value={query} onChange={(e) => setQuery(e.target.value)} className="input rounded-full py-2 pl-10" placeholder="Search items…" />
         </div>
         <select
@@ -262,7 +262,7 @@ export default function MenuManager() {
         </select>
         <div className="flex rounded-full bg-white/60 p-1">
           {[['table', Table2], ['grid', LayoutGrid]].map(([v, Icon]) => (
-            <button key={v} onClick={() => setView(v)} className={`rounded-full p-2 ${view === v ? 'bg-forest-800 text-white' : ''}`} aria-label={`${v} view`}><Icon size={16} /></button>
+            <button key={v} onClick={() => setView(v)} className={`rounded-full p-2 ${view === v ? 'bg-cocoa-800 text-white' : ''}`} aria-label={`${v} view`}><Icon size={16} /></button>
           ))}
         </div>
       </div>
@@ -271,7 +271,7 @@ export default function MenuManager() {
         <div className="glass rounded-[2rem] p-12 text-center">
           <p className="text-5xl">🥐</p>
           <p className="mt-4 font-display text-2xl">Your menu is empty</p>
-          <p className="mt-1 text-forest-700/70">Load the Café Trianon demo menu ({SEED_MENU.length} items with photos) or add your first item.</p>
+          <p className="mt-1 text-cocoa-700/70">Load the Café Trianon demo menu ({SEED_MENU.length} items with photos) or add your first item.</p>
           <div className="mt-6 flex justify-center gap-3">
             <button onClick={seed} disabled={seeding} className="btn-gold">{seeding ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />} Seed demo menu</button>
             <button onClick={() => setEditing('new')} className="btn-ghost"><Plus size={16} /> Add item</button>
@@ -281,10 +281,10 @@ export default function MenuManager() {
         <div className="glass overflow-x-auto rounded-[2rem] p-2">
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead>
-              <tr className="text-xs uppercase tracking-wider text-forest-700/60">
+              <tr className="text-xs uppercase tracking-wider text-cocoa-700/60">
                 {COLUMNS.map((c) => (
                   <th key={c.key} className="px-4 py-3">
-                    <button onClick={() => toggleSort(c.key)} className="flex items-center gap-1 uppercase hover:text-forest-900">{c.label} <SortIcon k={c.key} /></button>
+                    <button onClick={() => toggleSort(c.key)} className="flex items-center gap-1 uppercase hover:text-cocoa-900">{c.label} <SortIcon k={c.key} /></button>
                   </th>
                 ))}
                 <th className="px-4 py-3 text-right">Actions</th>
@@ -300,7 +300,7 @@ export default function MenuManager() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, x: -30 }}
                     transition={{ duration: 0.25 }}
-                    className="border-t border-forest-800/5 hover:bg-white/50"
+                    className="border-t border-cocoa-800/5 hover:bg-white/50"
                   >
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
@@ -309,23 +309,23 @@ export default function MenuManager() {
                           <p className="flex items-center gap-1 font-medium">
                             {item.name} {item.featured && <Star size={12} className="fill-gold-500 text-gold-500" />}
                           </p>
-                          <p className="max-w-xs truncate text-xs text-forest-700/60">{item.description}</p>
+                          <p className="max-w-xs truncate text-xs text-cocoa-700/60">{item.description}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4"><span className="chip bg-leaf-100">{categoryLabel(item.category)}</span></td>
+                    <td className="px-4"><span className="chip bg-blush-100">{categoryLabel(item.category)}</span></td>
                     <td className="px-4 font-semibold">{formatBHD(item.price)}</td>
                     <td className="px-4">
                       <Toggle checked={item.available !== false} label="Available" onChange={(v) => quickUpdate(item, { available: v }, v ? `${item.name} is back on the menu` : `${item.name} marked sold out`)} />
                     </td>
-                    <td className="px-4 text-xs text-forest-700/60">{new Date(item.createdAt).toLocaleDateString('en-GB')}</td>
+                    <td className="px-4 text-xs text-cocoa-700/60">{new Date(item.createdAt).toLocaleDateString('en-GB')}</td>
                     <td className="px-4 text-right">
                       <div className="flex justify-end gap-1">
                         <button onClick={() => quickUpdate(item, { featured: !item.featured }, item.featured ? 'Removed from signatures' : 'Marked as signature')} className="rounded-full p-2 hover:bg-gold-300/30" title="Toggle signature" aria-label="Toggle signature">
                           <Star size={16} className={item.featured ? 'fill-gold-500 text-gold-500' : ''} />
                         </button>
                         <button onClick={() => setEditing(item)} className="rounded-full p-2 hover:bg-sage-200" title="Edit" aria-label="Edit"><Pencil size={16} /></button>
-                        <button onClick={() => setDeleting(item)} className="rounded-full p-2 text-leaf-600 hover:bg-leaf-100" title="Delete" aria-label="Delete"><Trash2 size={16} /></button>
+                        <button onClick={() => setDeleting(item)} className="rounded-full p-2 text-blush-600 hover:bg-blush-100" title="Delete" aria-label="Delete"><Trash2 size={16} /></button>
                       </div>
                     </td>
                   </motion.tr>
@@ -333,7 +333,7 @@ export default function MenuManager() {
               </AnimatePresence>
             </tbody>
           </table>
-          {list.length === 0 && <p className="p-8 text-center text-forest-700/60">No items match your filters.</p>}
+          {list.length === 0 && <p className="p-8 text-center text-cocoa-700/60">No items match your filters.</p>}
         </div>
       ) : (
         <motion.div layout className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
@@ -346,12 +346,12 @@ export default function MenuManager() {
                 </div>
                 <div className="p-4">
                   <p className="font-display text-lg leading-tight">{item.name}</p>
-                  <p className="text-xs text-forest-700/60">{categoryLabel(item.category)}</p>
+                  <p className="text-xs text-cocoa-700/60">{categoryLabel(item.category)}</p>
                   <div className="mt-3 flex items-center justify-between">
                     <Toggle checked={item.available !== false} label="Available" onChange={(v) => quickUpdate(item, { available: v }, v ? 'Available' : 'Marked sold out')} />
                     <div className="flex gap-1">
                       <button onClick={() => setEditing(item)} className="rounded-full p-2 hover:bg-sage-200" aria-label="Edit"><Pencil size={16} /></button>
-                      <button onClick={() => setDeleting(item)} className="rounded-full p-2 text-leaf-600 hover:bg-leaf-100" aria-label="Delete"><Trash2 size={16} /></button>
+                      <button onClick={() => setDeleting(item)} className="rounded-full p-2 text-blush-600 hover:bg-blush-100" aria-label="Delete"><Trash2 size={16} /></button>
                     </div>
                   </div>
                 </div>
@@ -376,7 +376,7 @@ export default function MenuManager() {
             </div>
             <div className="mt-6 flex justify-end gap-3">
               <button onClick={() => setDeleting(null)} className="btn-ghost">Keep it</button>
-              <button onClick={confirmDelete} className="btn bg-leaf-600 text-white hover:bg-leaf-500"><Trash2 size={16} /> Delete</button>
+              <button onClick={confirmDelete} className="btn bg-blush-600 text-white hover:bg-blush-500"><Trash2 size={16} /> Delete</button>
             </div>
           </div>
         )}

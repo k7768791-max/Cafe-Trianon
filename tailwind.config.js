@@ -4,14 +4,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        cream: { 50: '#fdfdf8', 100: '#f6f6ec', 200: '#eae9d5', 300: '#dcd9bb' },
-        // primary green
-        leaf: { 100: '#e3f3e8', 200: '#c4e5cf', 300: '#94ceaa', 400: '#5daf80', 500: '#2e8a56', 600: '#1e6b42' },
+        cream: { 50: '#fffdf9', 100: '#fbf6ee', 200: '#f4ead9', 300: '#eadbc2' },
+        blush: { 100: '#fbe9ec', 200: '#f6d3da', 300: '#eeb4c1', 400: '#e08fa3', 500: '#c96a83', 600: '#a84d66' },
         gold: { 300: '#e8d29b', 400: '#d9b86c', 500: '#c49a45', 600: '#a17a2e', 700: '#7d5d22' },
-        // soft mint companion
-        sage: { 100: '#e5f5f0', 200: '#cbeadf', 300: '#a0d6c6', 400: '#6cbca6', 500: '#3d9983', 600: '#2a7766' },
-        // deep forest for text and overlays
-        forest: { 700: '#1f4a39', 800: '#163829', 900: '#0c2419' },
+        sage: { 100: '#e6f2ec', 200: '#cfe6db', 300: '#a9d2bf', 400: '#7fb79f', 500: '#5a957d', 600: '#3f7360' },
+        cocoa: { 700: '#4a3528', 800: '#33241b', 900: '#1f1510' },
       },
       fontFamily: {
         display: ['"Playfair Display"', 'serif'],
@@ -20,8 +17,8 @@ export default {
         script: ['"Great Vibes"', 'cursive'],
       },
       boxShadow: {
-        glass: '0 8px 32px rgba(22, 56, 41, 0.12), inset 0 1px 0 rgba(255,255,255,0.5)',
-        glow: '0 0 40px rgba(46, 138, 86, 0.35)',
+        glass: '0 8px 32px rgba(74, 53, 40, 0.12), inset 0 1px 0 rgba(255,255,255,0.5)',
+        glow: '0 0 40px rgba(217, 184, 108, 0.35)',
       },
       keyframes: {
         kenburns: {

@@ -61,14 +61,14 @@ export default function Orders() {
         <div className="flex gap-1 overflow-x-auto [scrollbar-width:none]">
           {['all', ...ORDER_STATUSES].map((s) => (
             <button key={s} onClick={() => setFilter(s)} className={`relative shrink-0 rounded-full px-4 py-2 text-sm font-medium capitalize ${filter === s ? 'text-white' : 'hover:bg-white/60'}`}>
-              {filter === s && <motion.span layoutId="order-filter" className="absolute inset-0 rounded-full bg-forest-800" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
+              {filter === s && <motion.span layoutId="order-filter" className="absolute inset-0 rounded-full bg-cocoa-800" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
               <span className="relative">{s} <span className="opacity-60">({counts[s]})</span></span>
             </button>
           ))}
         </div>
         <div className="mt-3 flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
-            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-forest-700/50" />
+            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-cocoa-700/50" />
             <input value={query} onChange={(e) => setQuery(e.target.value)} className="input rounded-full py-2 pl-10" placeholder="Search by order #, name, phone or email…" />
           </div>
           <select value={sort} onChange={(e) => setSort(e.target.value)} className="input rounded-full py-2 sm:w-56" aria-label="Sort orders">
@@ -84,7 +84,7 @@ export default function Orders() {
         <div className="glass rounded-[2rem] p-12 text-center">
           <p className="text-5xl">🛎️</p>
           <p className="mt-4 font-display text-2xl">No orders here</p>
-          <p className="text-forest-700/70">Place an order from the website. It will pop up here in real time.</p>
+          <p className="text-cocoa-700/70">Place an order from the website. It will pop up here in real time.</p>
         </div>
       )}
 
@@ -96,10 +96,10 @@ export default function Orders() {
             return (
               <motion.div key={o.id} layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} className="glass overflow-hidden rounded-[1.75rem]">
                 <button onClick={() => setExpanded(open ? null : o.id)} className="flex w-full flex-wrap items-center gap-4 p-5 text-left">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-leaf-200 to-gold-300"><Icon size={20} /></div>
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blush-200 to-gold-300"><Icon size={20} /></div>
                   <div className="min-w-[160px] flex-1">
                     <p className="font-display text-lg">#{o.id.slice(-6).toUpperCase()} · {o.customerName}</p>
-                    <p className="text-xs text-forest-700/60">
+                    <p className="text-xs text-cocoa-700/60">
                       {new Date(o.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })} · <span className="capitalize">{o.type}</span> · {o.items.reduce((s, i) => s + i.qty, 0)} items
                     </p>
                   </div>
@@ -111,7 +111,7 @@ export default function Orders() {
                 <AnimatePresence initial={false}>
                   {open && (
                     <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
-                      <div className="grid gap-6 border-t border-forest-800/10 p-5 md:grid-cols-2">
+                      <div className="grid gap-6 border-t border-cocoa-800/10 p-5 md:grid-cols-2">
                         <ul className="space-y-2">
                           {o.items.map((it) => (
                             <li key={it.id} className="flex items-center gap-3 text-sm">
@@ -120,7 +120,7 @@ export default function Orders() {
                               <span>{formatBHD(it.price * it.qty)}</span>
                             </li>
                           ))}
-                          {o.deliveryFee > 0 && <li className="flex justify-between text-sm text-forest-700/70"><span>Delivery fee</span><span>{formatBHD(o.deliveryFee)}</span></li>}
+                          {o.deliveryFee > 0 && <li className="flex justify-between text-sm text-cocoa-700/70"><span>Delivery fee</span><span>{formatBHD(o.deliveryFee)}</span></li>}
                         </ul>
                         <div className="space-y-2 text-sm">
                           <p className="flex items-center gap-2"><Phone size={14} /> {o.phone} · {o.userEmail}</p>
@@ -128,7 +128,7 @@ export default function Orders() {
                           {o.table && <p><b>Table:</b> {o.table}</p>}
                           {o.pickupTime && <p><b>Pickup at:</b> {o.pickupTime}</p>}
                           <p><b>Payment:</b> <span className="capitalize">{o.payment}</span></p>
-                          {o.notes && <p className="rounded-xl bg-leaf-100 p-3"><b>Notes:</b> {o.notes}</p>}
+                          {o.notes && <p className="rounded-xl bg-blush-100 p-3"><b>Notes:</b> {o.notes}</p>}
                           <div className="flex flex-wrap items-center gap-2 pt-3">
                             {NEXT[o.status] && (
                               <button onClick={() => setStatus(o, NEXT[o.status])} className="btn-gold py-2">{NEXT_LABEL[o.status]}</button>
@@ -137,7 +137,7 @@ export default function Orders() {
                               {ORDER_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
                             </select>
                             {o.status !== 'cancelled' && o.status !== 'completed' && (
-                              <button onClick={() => setStatus(o, 'cancelled')} className="btn py-2 text-leaf-600 hover:bg-leaf-100">Cancel order</button>
+                              <button onClick={() => setStatus(o, 'cancelled')} className="btn py-2 text-blush-600 hover:bg-blush-100">Cancel order</button>
                             )}
                           </div>
                         </div>

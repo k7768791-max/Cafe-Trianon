@@ -38,7 +38,7 @@ export default function About() {
     <PageTransition>
       <section className="relative h-[70vh] min-h-[480px] overflow-hidden">
         <img src="/images/menu/desserts/dessert-03.jpeg" alt="" className="absolute inset-0 h-full w-full animate-kenburns object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-forest-900/60 via-forest-900/40 to-cream-100" />
+        <div className="absolute inset-0 bg-gradient-to-b from-cocoa-900/60 via-cocoa-900/40 to-cream-100" />
         <div className="relative flex h-full flex-col items-center justify-center px-6 text-center text-white">
           <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="font-script text-5xl text-gold-300">Notre histoire</motion.p>
           <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.8 }} className="font-display text-5xl md:text-7xl">
@@ -56,12 +56,12 @@ export default function About() {
         <Reveal>
           <p className="eyebrow">Bienvenue</p>
           <h2 className="section-title mt-1">Where every afternoon feels like a garden party</h2>
-          <p className="mt-6 font-serif text-xl leading-relaxed text-forest-700/85">
+          <p className="mt-6 font-serif text-xl leading-relaxed text-cocoa-700/85">
             The Petit Trianon was Marie-Antoinette’s escape from court life: a small château surrounded by roses, where she could
             be herself. Café Trianon is our version of that escape. Mint-green and gold porcelain, marble tables, fresh roses and
             a menu that celebrates the French art of slowing down.
           </p>
-          <p className="mt-4 font-serif text-xl leading-relaxed text-forest-700/85">
+          <p className="mt-4 font-serif text-xl leading-relaxed text-cocoa-700/85">
             From our first croissant at 7:30 to the last cup of chocolat chaud, everything is made in-house by a small team who
             care deeply about doing simple things beautifully.
           </p>
@@ -73,9 +73,9 @@ export default function About() {
           {VALUES.map(({ icon: Icon, t, d }, i) => (
             <Reveal key={t} delay={i * 0.08}>
               <motion.div whileHover={{ y: -8, rotate: -1 }} className="glass h-full rounded-[2rem] p-7 text-center">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-leaf-200 to-sage-200 text-forest-800"><Icon /></div>
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-blush-200 to-sage-200 text-cocoa-800"><Icon /></div>
                 <p className="mt-4 font-display text-xl">{t}</p>
-                <p className="mt-2 font-serif text-lg text-forest-700/75">{d}</p>
+                <p className="mt-2 font-serif text-lg text-cocoa-700/75">{d}</p>
               </motion.div>
             </Reveal>
           ))}
@@ -92,7 +92,7 @@ export default function About() {
               <div className="glass rounded-[2rem] p-6">
                 <p className="font-script text-3xl text-gold-600">{year}</p>
                 <p className="font-display text-xl">{title}</p>
-                <p className="mt-2 font-serif text-lg text-forest-700/80">{text}</p>
+                <p className="mt-2 font-serif text-lg text-cocoa-700/80">{text}</p>
               </div>
             </Reveal>
           ))}

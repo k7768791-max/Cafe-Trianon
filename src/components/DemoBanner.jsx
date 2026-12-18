@@ -27,10 +27,10 @@ export default function DemoBanner() {
           >
             <X size={14} />
           </button>
-          <p className="flex items-center gap-2 font-semibold text-forest-900">
+          <p className="flex items-center gap-2 font-semibold text-cocoa-900">
             <Info size={16} className="text-gold-600" /> Demo mode (no Firebase keys yet)
           </p>
-          <p className="mt-1 text-forest-700/80">
+          <p className="mt-1 text-cocoa-700/80">
             Data is saved in this browser. Admin login: <b>{DEMO_ADMIN.email}</b> / <b>{DEMO_ADMIN.password}</b>. Add your
             Firebase keys to <code>.env</code> to go live.
           </p>

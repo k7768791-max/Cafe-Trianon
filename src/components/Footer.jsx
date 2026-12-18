@@ -4,8 +4,8 @@ import { Divider, Logo } from './Ornaments';
 
 export default function Footer() {
   return (
-    <footer className="relative mt-24 overflow-hidden bg-forest-900 text-cream-100">
-      <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-leaf-500/20 blur-3xl" />
+    <footer className="relative mt-24 overflow-hidden bg-cocoa-900 text-cream-100">
+      <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-blush-500/20 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-sage-500/20 blur-3xl" />
       <div className="relative mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-4">
         <div className="md:col-span-1">

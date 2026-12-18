@@ -151,7 +151,7 @@ export default function AuthPage({ mode }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, filter: 'blur(8px)' }}
       transition={{ duration: 0.5 }}
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-forest-900 px-4 py-10"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-cocoa-900 px-4 py-10"
     >
       {/* background photo with slow Ken Burns zoom, cross-fading between login & signup */}
       <AnimatePresence>
@@ -166,9 +166,9 @@ export default function AuthPage({ mode }) {
           className="absolute inset-0 h-full w-full animate-kenburns object-cover"
         />
       </AnimatePresence>
-      <div className="absolute inset-0 bg-gradient-to-br from-forest-900/80 via-leaf-600/40 to-forest-900/85 backdrop-blur-[3px]" />
+      <div className="absolute inset-0 bg-gradient-to-br from-cocoa-900/80 via-blush-600/40 to-cocoa-900/85 backdrop-blur-[3px]" />
       {/* animated light blobs */}
-      <div className="absolute -left-24 top-10 h-[28rem] w-[28rem] animate-blob rounded-full bg-leaf-400/40 mix-blend-screen blur-3xl" />
+      <div className="absolute -left-24 top-10 h-[28rem] w-[28rem] animate-blob rounded-full bg-blush-400/40 mix-blend-screen blur-3xl" />
       <div className="absolute -bottom-24 right-0 h-[30rem] w-[30rem] animate-blob rounded-full bg-gold-400/30 mix-blend-screen blur-3xl [animation-delay:3s]" />
       <div className="absolute left-1/2 top-1/3 h-72 w-72 animate-blob rounded-full bg-sage-300/30 mix-blend-screen blur-3xl [animation-delay:6s]" />
 
@@ -224,7 +224,7 @@ export default function AuthPage({ mode }) {
                   key={m}
                   type="button"
                   onClick={() => navigate(m === 'login' ? '/login' : '/signup', { replace: true, state: location.state })}
-                  className={`relative rounded-full py-2.5 text-sm font-medium transition-colors ${mode === m ? 'text-forest-900' : 'text-white/80 hover:text-white'}`}
+                  className={`relative rounded-full py-2.5 text-sm font-medium transition-colors ${mode === m ? 'text-cocoa-900' : 'text-white/80 hover:text-white'}`}
                 >
                   {mode === m && (
                     <motion.span layoutId="auth-toggle" className="absolute inset-0 rounded-full bg-white shadow-lg" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />
@@ -315,7 +315,7 @@ export default function AuthPage({ mode }) {
                 whileTap={{ scale: 0.98 }}
                 type="button"
                 onClick={google}
-                className="btn w-full border border-white/30 bg-white/90 py-3.5 text-forest-900 hover:bg-white"
+                className="btn w-full border border-white/30 bg-white/90 py-3.5 text-cocoa-900 hover:bg-white"
               >
                 <GoogleIcon /> Continue with Google
               </motion.button>

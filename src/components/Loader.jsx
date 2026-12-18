@@ -10,7 +10,7 @@ export default function Loader({ full = false, label = 'Un instant…' }) {
       >
         <Logo className="h-16 w-16" />
       </motion.div>
-      <p className="font-serif text-lg italic text-forest-700/70">{label}</p>
+      <p className="font-serif text-lg italic text-cocoa-700/70">{label}</p>
     </div>
   );
 }
