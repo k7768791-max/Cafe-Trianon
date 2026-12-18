@@ -10,7 +10,7 @@ export function Logo({ className = 'h-11 w-11', light = false }) {
           <stop offset="1" stopColor="#7d5d22" />
         </linearGradient>
       </defs>
-      <circle cx="32" cy="32" r="29" fill={light ? 'rgba(255,255,255,0.12)' : '#fbe9ec'} stroke="url(#logo-gold)" strokeWidth="2.5" />
+      <circle cx="32" cy="32" r="29" fill={light ? 'rgba(255,255,255,0.12)' : '#e3f3e8'} stroke="url(#logo-gold)" strokeWidth="2.5" />
       <circle cx="32" cy="32" r="24" fill="none" stroke="url(#logo-gold)" strokeWidth="0.8" strokeDasharray="1.5 2.5" />
       {/* little crown */}
       <path d="M24 15 l3 4 l5 -5 l5 5 l3 -4 l-1 7 h-14 z" fill="url(#logo-gold)" />
@@ -60,10 +60,10 @@ export function SectionHeading({ eyebrow, title, subtitle, light = false }) {
   return (
     <div className="text-center">
       {eyebrow && <p className={`font-script text-3xl ${light ? 'text-gold-300' : 'text-gold-600'}`}>{eyebrow}</p>}
-      <h2 className={`mt-1 font-display text-4xl md:text-5xl ${light ? 'text-white' : 'text-cocoa-900'}`}>{title}</h2>
+      <h2 className={`mt-1 font-display text-4xl md:text-5xl ${light ? 'text-white' : 'text-forest-900'}`}>{title}</h2>
       <Divider className="mt-4" />
       {subtitle && (
-        <p className={`mx-auto mt-4 max-w-2xl font-serif text-xl ${light ? 'text-white/80' : 'text-cocoa-700/80'}`}>{subtitle}</p>
+        <p className={`mx-auto mt-4 max-w-2xl font-serif text-xl ${light ? 'text-white/80' : 'text-forest-700/80'}`}>{subtitle}</p>
       )}
     </div>
   );

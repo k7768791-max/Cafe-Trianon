@@ -46,7 +46,7 @@ export default function Navbar() {
   }, []);
 
   const transparent = isHome && !scrolled && !mobileOpen;
-  const textColor = transparent ? 'text-white' : 'text-cocoa-800';
+  const textColor = transparent ? 'text-white' : 'text-forest-800';
 
   const handleLogout = async () => {
     await logOut();
@@ -85,7 +85,7 @@ export default function Navbar() {
                     {isActive && (
                       <motion.span
                         layoutId="nav-pill"
-                        className={`absolute inset-0 rounded-full ${transparent ? 'bg-white/20' : 'bg-blush-100'}`}
+                        className={`absolute inset-0 rounded-full ${transparent ? 'bg-white/20' : 'bg-leaf-100'}`}
                         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                       />
                     )}
@@ -102,7 +102,7 @@ export default function Navbar() {
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.92 }}
             onClick={openBag}
-            className={`relative rounded-full p-2.5 transition ${transparent ? 'bg-white/15 text-white' : 'bg-blush-100 text-cocoa-800'}`}
+            className={`relative rounded-full p-2.5 transition ${transparent ? 'bg-white/15 text-white' : 'bg-leaf-100 text-forest-800'}`}
             aria-label="Open bag"
           >
             <ShoppingBag size={20} />
@@ -140,20 +140,20 @@ export default function Navbar() {
                     transition={{ duration: 0.2 }}
                     className="glass-strong absolute right-0 mt-3 w-60 origin-top-right overflow-hidden rounded-2xl p-2"
                   >
-                    <div className="border-b border-cocoa-800/10 px-3 py-2">
-                      <p className="font-display text-cocoa-900">{user.name}</p>
-                      <p className="truncate text-xs text-cocoa-700/60">{user.email}</p>
+                    <div className="border-b border-forest-800/10 px-3 py-2">
+                      <p className="font-display text-forest-900">{user.name}</p>
+                      <p className="truncate text-xs text-forest-700/60">{user.email}</p>
                       {isAdmin && <span className="chip mt-1 bg-gold-300/40 text-gold-700">Administrator</span>}
                     </div>
                     {isAdmin && (
-                      <Link to="/admin" className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-blush-100">
+                      <Link to="/admin" className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-leaf-100">
                         <LayoutDashboard size={16} /> Admin dashboard
                       </Link>
                     )}
-                    <Link to="/my-orders" className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-blush-100">
+                    <Link to="/my-orders" className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-leaf-100">
                       <Receipt size={16} /> My orders & bookings
                     </Link>
-                    <button onClick={handleLogout} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-blush-600 hover:bg-blush-100">
+                    <button onClick={handleLogout} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-leaf-600 hover:bg-leaf-100">
                       <LogOut size={16} /> Sign out
                     </button>
                   </motion.div>
@@ -164,7 +164,7 @@ export default function Navbar() {
             <Link
               to="/login"
               className={`hidden items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition sm:flex ${
-                transparent ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-cocoa-800 text-cream-50 hover:bg-cocoa-900'
+                transparent ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-forest-800 text-cream-50 hover:bg-forest-900'
               }`}
             >
               <User size={16} /> Sign in
@@ -172,7 +172,7 @@ export default function Navbar() {
           )}
 
           <button
-            className={`rounded-full p-2.5 lg:hidden ${transparent ? 'text-white' : 'text-cocoa-800'}`}
+            className={`rounded-full p-2.5 lg:hidden ${transparent ? 'text-white' : 'text-forest-800'}`}
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle menu"
           >
@@ -197,7 +197,7 @@ export default function Navbar() {
                     to={l.to}
                     end={l.to === '/'}
                     className={({ isActive }) =>
-                      `block rounded-2xl px-4 py-3 font-display text-lg ${isActive ? 'bg-blush-100 text-blush-600' : 'text-cocoa-800'}`
+                      `block rounded-2xl px-4 py-3 font-display text-lg ${isActive ? 'bg-leaf-100 text-leaf-600' : 'text-forest-800'}`
                     }
                   >
                     {l.label}

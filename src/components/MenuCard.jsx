@@ -30,8 +30,8 @@ const MenuCard = forwardRef(function MenuCard({ item }, ref) {
           className="aspect-[4/3]"
           imgClassName="transition-transform duration-[1.2s] ease-out group-hover:scale-110"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-cocoa-900/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-        <span className="glass-strong absolute left-4 top-4 rounded-full px-3 py-1 font-display text-sm font-semibold text-cocoa-900">
+        <div className="absolute inset-0 bg-gradient-to-t from-forest-900/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+        <span className="glass-strong absolute left-4 top-4 rounded-full px-3 py-1 font-display text-sm font-semibold text-forest-900">
           {formatBHD(item.price)}
         </span>
         {item.featured && (
@@ -41,14 +41,14 @@ const MenuCard = forwardRef(function MenuCard({ item }, ref) {
         )}
         {unavailable && (
           <div className="absolute inset-0 flex items-center justify-center bg-cream-100/70 backdrop-blur-sm">
-            <span className="rounded-full bg-cocoa-800 px-4 py-1.5 text-sm text-white">Sold out today</span>
+            <span className="rounded-full bg-forest-800 px-4 py-1.5 text-sm text-white">Sold out today</span>
           </div>
         )}
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display text-xl leading-snug text-cocoa-900">{item.name}</h3>
-        <p className="mt-2 line-clamp-3 flex-1 font-serif text-[17px] leading-snug text-cocoa-700/80">{item.description}</p>
+        <h3 className="font-display text-xl leading-snug text-forest-900">{item.name}</h3>
+        <p className="mt-2 line-clamp-3 flex-1 font-serif text-[17px] leading-snug text-forest-700/80">{item.description}</p>
 
         <div className="mt-5 flex items-center gap-2">
           <AnimatePresence mode="popLayout" initial={false}>
@@ -74,15 +74,15 @@ const MenuCard = forwardRef(function MenuCard({ item }, ref) {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
-                className="flex flex-1 items-center justify-between rounded-full bg-blush-100 p-1"
+                className="flex flex-1 items-center justify-between rounded-full bg-leaf-100 p-1"
               >
-                <button onClick={() => setQty(item.id, qty - 1)} className="rounded-full bg-white p-2 shadow-sm transition hover:bg-blush-200" aria-label="Decrease">
+                <button onClick={() => setQty(item.id, qty - 1)} className="rounded-full bg-white p-2 shadow-sm transition hover:bg-leaf-200" aria-label="Decrease">
                   <Minus size={14} />
                 </button>
                 <motion.span key={qty} initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="font-semibold">
                   {qty} in bag
                 </motion.span>
-                <button onClick={() => setQty(item.id, qty + 1)} className="rounded-full bg-white p-2 shadow-sm transition hover:bg-blush-200" aria-label="Increase">
+                <button onClick={() => setQty(item.id, qty + 1)} className="rounded-full bg-white p-2 shadow-sm transition hover:bg-leaf-200" aria-label="Increase">
                   <Plus size={14} />
                 </button>
               </motion.div>

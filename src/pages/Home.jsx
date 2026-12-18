@@ -42,8 +42,8 @@ export default function Home() {
         <motion.div style={{ y: bgY }} className="absolute inset-0">
           <img src="/images/menu/breakfast/breakfast-02.jpeg" alt="" className="h-full w-full animate-kenburns object-cover" />
         </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-b from-cocoa-900/70 via-cocoa-900/40 to-cocoa-900/80" />
-        <div className="absolute -left-32 top-1/4 h-96 w-96 animate-blob rounded-full bg-blush-400/30 blur-3xl" />
+        <div className="absolute inset-0 bg-gradient-to-b from-forest-900/70 via-forest-900/40 to-forest-900/80" />
+        <div className="absolute -left-32 top-1/4 h-96 w-96 animate-blob rounded-full bg-leaf-400/30 blur-3xl" />
         <div className="absolute -right-24 bottom-10 h-96 w-96 animate-blob rounded-full bg-gold-400/25 blur-3xl [animation-delay:4s]" />
 
         <motion.div style={{ y: contentY, opacity: contentOpacity }} className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
@@ -131,7 +131,7 @@ export default function Home() {
             <Reveal key={c.id} delay={i * 0.08}>
               <Link to={`/menu?category=${c.id}`} className="group relative block aspect-[3/4] overflow-hidden rounded-[2rem] shadow-glass">
                 <SmartImage src={CATEGORY_IMAGES[c.id]} alt={c.label} className="absolute inset-0" imgClassName="transition-transform duration-[1.4s] group-hover:scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-t from-cocoa-900/80 via-cocoa-900/10 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-forest-900/80 via-forest-900/10 to-transparent" />
                 <div className="glass-dark absolute inset-x-3 bottom-3 rounded-2xl p-3 text-center transition-all duration-500 group-hover:bottom-5">
                   <p className="font-script text-xl text-gold-300">{c.french}</p>
                   <p className="font-display text-lg text-white">{c.label}</p>
@@ -175,13 +175,13 @@ export default function Home() {
           </motion.div>
           <div className="glass absolute bottom-16 left-6 rounded-2xl px-5 py-4">
             <p className="font-script text-3xl text-gold-600">depuis 2019</p>
-            <p className="text-sm text-cocoa-700/70">Baked fresh every morning</p>
+            <p className="text-sm text-forest-700/70">Baked fresh every morning</p>
           </div>
         </Reveal>
         <Reveal delay={0.15}>
           <p className="eyebrow">Notre histoire</p>
           <h2 className="section-title mt-2">Inspired by Marie-Antoinette’s Petit Trianon</h2>
-          <p className="mt-6 font-serif text-xl leading-relaxed text-cocoa-700/85">
+          <p className="mt-6 font-serif text-xl leading-relaxed text-forest-700/85">
             Our café borrows its name from the little château in the gardens of Versailles: a place for roses, music and long,
             unhurried afternoons. We brought that spirit to Bahrain with vintage porcelain, fresh flowers on every table and a
             kitchen devoted to French classics.
@@ -198,7 +198,7 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <Link to="/about" className="btn-blush mt-8">
+          <Link to="/about" className="btn-leaf mt-8">
             Read our story <ArrowRight size={16} />
           </Link>
         </Reveal>
@@ -218,8 +218,8 @@ export default function Home() {
                     <Star key={k} size={16} fill="currentColor" />
                   ))}
                 </div>
-                <blockquote className="mt-4 font-serif text-xl italic leading-snug text-cocoa-800">“{r.text}”</blockquote>
-                <figcaption className="mt-6 font-display text-cocoa-900">{r.name}</figcaption>
+                <blockquote className="mt-4 font-serif text-xl italic leading-snug text-forest-800">“{r.text}”</blockquote>
+                <figcaption className="mt-6 font-display text-forest-900">{r.name}</figcaption>
               </motion.figure>
             </Reveal>
           ))}
@@ -231,7 +231,7 @@ export default function Home() {
         <Reveal>
           <div className="relative overflow-hidden rounded-[2.5rem]">
             <img src="/images/menu/desserts/dessert-03.jpeg" alt="" className="absolute inset-0 h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-r from-cocoa-900/90 via-cocoa-900/60 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-forest-900/90 via-forest-900/60 to-transparent" />
             <div className="relative max-w-xl p-10 md:p-16">
               <p className="font-script text-4xl text-gold-300">Réservez</p>
               <h2 className="mt-2 font-display text-4xl text-white md:text-5xl">A table is waiting for you</h2>

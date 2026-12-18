@@ -68,7 +68,7 @@ export default function Dashboard() {
   const recent = [...orders].sort((a, b) => b.createdAt - a.createdAt).slice(0, 6);
 
   const CARDS = [
-    { label: "Today's orders", value: stats.todayCount, icon: ShoppingBag, color: 'from-blush-200 to-blush-300' },
+    { label: "Today's orders", value: stats.todayCount, icon: ShoppingBag, color: 'from-leaf-200 to-leaf-300' },
     { label: "Today's revenue", value: stats.todayRevenue, icon: Coins, color: 'from-gold-300 to-gold-400', money: true },
     { label: 'Open orders', value: stats.pending, icon: Clock, color: 'from-sage-200 to-sage-300' },
     { label: 'Menu items', value: items.length, icon: UtensilsCrossed, color: 'from-cream-200 to-cream-300' },
@@ -90,8 +90,8 @@ export default function Dashboard() {
           >
             <div className={`absolute -right-6 -top-6 h-24 w-24 rounded-full bg-gradient-to-br ${color} opacity-70 blur-xl`} />
             <div className={`relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${color}`}><Icon size={22} /></div>
-            <p className="relative mt-4 text-sm text-cocoa-700/70">{label}</p>
-            <p className="relative font-display text-3xl text-cocoa-900">
+            <p className="relative mt-4 text-sm text-forest-700/70">{label}</p>
+            <p className="relative font-display text-3xl text-forest-900">
               <Counter value={value} format={money ? (v) => formatBHD(v) : undefined} />
             </p>
           </motion.div>
@@ -102,23 +102,23 @@ export default function Dashboard() {
         <div className="glass rounded-[2rem] p-6 xl:col-span-2">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-2xl">Revenue · last 7 days</h2>
-            <p className="text-sm text-cocoa-700/60">All time: <b>{formatBHD(stats.totalRevenue)}</b></p>
+            <p className="text-sm text-forest-700/60">All time: <b>{formatBHD(stats.totalRevenue)}</b></p>
           </div>
           <div className="mt-8 flex h-56 items-end gap-3">
             {week.map((d, i) => (
               <div key={i} className="group flex flex-1 flex-col items-center gap-2">
                 <div className="relative flex h-44 w-full items-end">
                   <motion.div
-                    className="w-full rounded-t-xl bg-gradient-to-t from-gold-500 to-blush-300"
+                    className="w-full rounded-t-xl bg-gradient-to-t from-gold-500 to-leaf-300"
                     initial={{ height: 0 }}
                     animate={{ height: `${Math.max(d.pct, 2)}%` }}
                     transition={{ duration: 0.9, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
                   />
-                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-cocoa-900 px-2 py-1 text-[11px] text-white opacity-0 transition group-hover:opacity-100">
+                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-forest-900 px-2 py-1 text-[11px] text-white opacity-0 transition group-hover:opacity-100">
                     {formatBHD(d.total)}
                   </span>
                 </div>
-                <span className="text-xs text-cocoa-700/60">{d.date.toLocaleDateString('en-GB', { weekday: 'short' })}</span>
+                <span className="text-xs text-forest-700/60">{d.date.toLocaleDateString('en-GB', { weekday: 'short' })}</span>
               </div>
             ))}
           </div>
@@ -127,13 +127,13 @@ export default function Dashboard() {
         <div className="glass rounded-[2rem] p-6">
           <h2 className="font-display text-2xl">Best sellers</h2>
           {topItems.length === 0 ? (
-            <p className="mt-6 text-sm text-cocoa-700/60">No orders yet. Place one from the menu to see stats.</p>
+            <p className="mt-6 text-sm text-forest-700/60">No orders yet. Place one from the menu to see stats.</p>
           ) : (
             <ul className="mt-5 space-y-4">
               {topItems.map(([name, qty], i) => (
                 <li key={name}>
                   <div className="flex justify-between text-sm"><span className="font-medium">{name}</span><span>{qty} sold</span></div>
-                  <div className="mt-1 h-2 overflow-hidden rounded-full bg-cocoa-800/10">
+                  <div className="mt-1 h-2 overflow-hidden rounded-full bg-forest-800/10">
                     <motion.div className="h-full rounded-full bg-gradient-to-r from-sage-400 to-gold-400" initial={{ width: 0 }} animate={{ width: `${(qty / topItems[0][1]) * 100}%` }} transition={{ delay: i * 0.1, duration: 0.8 }} />
                   </div>
                 </li>
@@ -155,16 +155,16 @@ export default function Dashboard() {
           <Link to="/admin/orders" className="flex items-center gap-1 text-sm font-medium text-gold-700 hover:underline">View all <ArrowRight size={14} /></Link>
         </div>
         {recent.length === 0 ? (
-          <p className="mt-6 text-sm text-cocoa-700/60">No orders yet.</p>
+          <p className="mt-6 text-sm text-forest-700/60">No orders yet.</p>
         ) : (
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[560px] text-left text-sm">
-              <thead className="text-xs uppercase tracking-wider text-cocoa-700/60">
+              <thead className="text-xs uppercase tracking-wider text-forest-700/60">
                 <tr><th className="py-2">Order</th><th>Customer</th><th>Type</th><th>Total</th><th>Status</th></tr>
               </thead>
               <tbody>
                 {recent.map((o) => (
-                  <tr key={o.id} className="border-t border-cocoa-800/5">
+                  <tr key={o.id} className="border-t border-forest-800/5">
                     <td className="py-3 font-medium">#{o.id.slice(-6).toUpperCase()}</td>
                     <td>{o.customerName}</td>
                     <td className="capitalize">{o.type}</td>

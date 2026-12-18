@@ -44,7 +44,7 @@ export default function Reservations() {
     <PageTransition>
       <section className="relative h-[46vh] min-h-[360px] overflow-hidden">
         <img src="/images/menu/breakfast/breakfast-08.jpeg" alt="" className="absolute inset-0 h-full w-full animate-kenburns object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-cocoa-900/70 to-cocoa-900/40" />
+        <div className="absolute inset-0 bg-gradient-to-b from-forest-900/70 to-forest-900/40" />
         <div className="relative flex h-full flex-col items-center justify-center px-6 pt-16 text-center text-white">
           <p className="font-script text-4xl text-gold-300">Réservations</p>
           <h1 className="font-display text-5xl md:text-6xl">Book your table</h1>
@@ -61,7 +61,7 @@ export default function Reservations() {
               </motion.div>
               <p className="mt-6 font-script text-4xl text-gold-600">À très bientôt!</p>
               <h2 className="font-display text-3xl">Booking request received</h2>
-              <p className="mt-3 font-serif text-xl text-cocoa-700/80">
+              <p className="mt-3 font-serif text-xl text-forest-700/80">
                 {done.guests} guests on {new Date(`${done.date}T${done.time}`).toLocaleString('en-GB', { dateStyle: 'full', timeStyle: 'short' })}. We’ll confirm it shortly.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -103,7 +103,7 @@ export default function Reservations() {
                       onClick={() => setForm((f) => ({ ...f, time: s }))}
                       className={`relative rounded-full px-4 py-2 text-sm font-medium transition ${form.time === s ? 'text-white' : 'bg-white/60 hover:bg-white'}`}
                     >
-                      {form.time === s && <motion.span layoutId="slot" className="absolute inset-0 rounded-full bg-gradient-to-br from-gold-400 to-gold-600" />}
+                      {form.time === s && <motion.span layoutId="slot" className="absolute inset-0 rounded-full bg-gradient-to-br from-leaf-400 to-leaf-600" />}
                       <span className="relative">{s}</span>
                     </motion.button>
                   ))}
@@ -148,7 +148,7 @@ export default function Reservations() {
               <p className="font-display text-2xl">{t}</p>
               <Divider className="my-2 !w-32" />
               <p className="font-semibold text-gold-700">{h}</p>
-              <p className="font-serif text-lg text-cocoa-700/70">{d}</p>
+              <p className="font-serif text-lg text-forest-700/70">{d}</p>
             </div>
           </Reveal>
         ))}

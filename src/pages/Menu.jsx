@@ -45,7 +45,7 @@ export default function Menu() {
     <PageTransition className="pb-10">
       {/* header */}
       <section className="relative overflow-hidden pb-12 pt-36">
-        <div className="absolute -left-20 top-10 h-80 w-80 animate-blob rounded-full bg-blush-300/40 blur-3xl" />
+        <div className="absolute -left-20 top-10 h-80 w-80 animate-blob rounded-full bg-leaf-300/40 blur-3xl" />
         <div className="absolute -right-20 top-20 h-80 w-80 animate-blob rounded-full bg-sage-300/40 blur-3xl [animation-delay:3s]" />
         <div className="relative mx-auto max-w-4xl px-6 text-center">
           <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="eyebrow">
@@ -55,12 +55,12 @@ export default function Menu() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.7, ease }}
-            className="font-display text-5xl text-cocoa-900 md:text-7xl"
+            className="font-display text-5xl text-forest-900 md:text-7xl"
           >
             Our Menu
           </motion.h1>
           <Divider className="mt-4" />
-          <p className="mt-4 font-serif text-xl text-cocoa-700/80">All prices in Bahraini Dinar (BHD), inclusive of VAT.</p>
+          <p className="mt-4 font-serif text-xl text-forest-700/80">All prices in Bahraini Dinar (BHD), inclusive of VAT.</p>
         </div>
       </section>
 
@@ -78,26 +78,26 @@ export default function Menu() {
                     setParams({ category: c.id }, { replace: true });
                   }}
                   className={`relative flex shrink-0 items-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-colors ${
-                    isActive ? 'text-white' : 'text-cocoa-700 hover:bg-white/60'
+                    isActive ? 'text-white' : 'text-forest-700 hover:bg-white/60'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="cat-pill"
-                      className="absolute inset-0 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 shadow-lg"
+                      className="absolute inset-0 rounded-full bg-gradient-to-br from-leaf-400 to-leaf-600 shadow-lg"
                       transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                     />
                   )}
                   <span className="relative text-lg">{c.icon}</span>
                   <span className="relative">{c.label}</span>
-                  <span className={`relative rounded-full px-2 text-xs ${isActive ? 'bg-white/25' : 'bg-blush-100'}`}>{counts[c.id] || 0}</span>
+                  <span className={`relative rounded-full px-2 text-xs ${isActive ? 'bg-white/25' : 'bg-leaf-100'}`}>{counts[c.id] || 0}</span>
                 </button>
               );
             })}
           </div>
           <div className="mt-3 flex flex-col gap-3 sm:flex-row">
             <div className="relative flex-1">
-              <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-cocoa-700/50" />
+              <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-forest-700/50" />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -111,7 +111,7 @@ export default function Menu() {
               )}
             </div>
             <div className="relative">
-              <ArrowDownUp size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-cocoa-700/50" />
+              <ArrowDownUp size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-forest-700/50" />
               <select value={sort} onChange={(e) => setSort(e.target.value)} className="input cursor-pointer appearance-none rounded-full pl-10 pr-8 sm:w-56">
                 {Object.entries(SORTS).map(([k, v]) => (
                   <option key={k} value={k}>
@@ -137,11 +137,11 @@ export default function Menu() {
           >
             <div>
               <p className="font-script text-3xl text-gold-600">{search ? 'Résultats' : activeCat.french}</p>
-              <h2 className="font-display text-3xl text-cocoa-900">
+              <h2 className="font-display text-3xl text-forest-900">
                 {search ? `Results for “${search}”` : activeCat.label}
               </h2>
             </div>
-            <p className="text-sm text-cocoa-700/60">{visible.length} items</p>
+            <p className="text-sm text-forest-700/60">{visible.length} items</p>
           </motion.div>
         </AnimatePresence>
 
@@ -151,7 +151,7 @@ export default function Menu() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass rounded-[2rem] py-20 text-center">
             <p className="text-5xl">🥐</p>
             <p className="mt-4 font-display text-2xl">Nothing here yet</p>
-            <p className="mt-1 font-serif text-lg text-cocoa-700/70">Try another category or search term.</p>
+            <p className="mt-1 font-serif text-lg text-forest-700/70">Try another category or search term.</p>
           </motion.div>
         ) : (
           <motion.div layout className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

@@ -18,15 +18,15 @@ function StatusTrack({ status }) {
     <div className="flex items-center gap-1">
       {STEPS.map((s, i) => (
         <div key={s} className="flex flex-1 flex-col items-center gap-1">
-          <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-cocoa-800/10">
+          <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-forest-800/10">
             <motion.div
-              className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-gold-400 to-gold-600"
+              className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-leaf-400 to-leaf-600"
               initial={{ width: 0 }}
               animate={{ width: i <= idx ? '100%' : '0%' }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
             />
           </div>
-          <span className={`text-[11px] capitalize ${i <= idx ? 'font-semibold text-gold-700' : 'text-cocoa-700/50'}`}>{s}</span>
+          <span className={`text-[11px] capitalize ${i <= idx ? 'font-semibold text-gold-700' : 'text-forest-700/50'}`}>{s}</span>
         </div>
       ))}
     </div>
@@ -53,7 +53,7 @@ export default function MyOrders() {
         <p className="eyebrow">Mes commandes</p>
         <h1 className="section-title">My orders & bookings</h1>
         <Divider className="mt-3" />
-        <p className="mt-3 font-serif text-lg text-cocoa-700/70">Statuses update live as our kitchen works on your order.</p>
+        <p className="mt-3 font-serif text-lg text-forest-700/70">Statuses update live as our kitchen works on your order.</p>
       </div>
 
       <section className="mt-12">
@@ -72,13 +72,13 @@ export default function MyOrders() {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="font-display text-xl">Order #{o.id.slice(-6).toUpperCase()}</p>
-                    <p className="text-sm text-cocoa-700/60">
+                    <p className="text-sm text-forest-700/60">
                       {new Date(o.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })} · <span className="capitalize">{o.type}</span>
                     </p>
                   </div>
                   <p className="font-display text-2xl">{formatBHD(o.total)}</p>
                 </div>
-                <p className="mt-3 text-sm text-cocoa-700/80">{o.items.map((it) => `${it.qty}× ${it.name}`).join(' · ')}</p>
+                <p className="mt-3 text-sm text-forest-700/80">{o.items.map((it) => `${it.qty}× ${it.name}`).join(' · ')}</p>
                 <div className="mt-5"><StatusTrack status={o.status} /></div>
               </motion.article>
             ))}
@@ -100,7 +100,7 @@ export default function MyOrders() {
                 <div className="flex items-center justify-between">
                   <p className="font-display text-lg">{new Date(`${b.date}T${b.time}`).toLocaleString('en-GB', { dateStyle: 'full', timeStyle: 'short' })}</p>
                 </div>
-                <p className="mt-1 text-sm text-cocoa-700/70">{b.guests} guests{b.occasion ? ` · ${b.occasion}` : ''}</p>
+                <p className="mt-1 text-sm text-forest-700/70">{b.guests} guests{b.occasion ? ` · ${b.occasion}` : ''}</p>
                 <span className={`chip mt-3 capitalize ${STATUS_STYLES[b.status] || ''}`}>{b.status}</span>
               </div>
             ))}

@@ -43,7 +43,7 @@ export default function AdminReservations() {
       <div className="glass mb-6 inline-flex rounded-full p-1">
         {FILTERS.map((f) => (
           <button key={f} onClick={() => setFilter(f)} className={`relative rounded-full px-4 py-2 text-sm font-medium capitalize ${filter === f ? 'text-white' : ''}`}>
-            {filter === f && <motion.span layoutId="res-filter" className="absolute inset-0 rounded-full bg-cocoa-800" />}
+            {filter === f && <motion.span layoutId="res-filter" className="absolute inset-0 rounded-full bg-forest-800" />}
             <span className="relative">{f} ({f === 'all' ? list.length : list.filter((r) => r.status === f).length})</span>
           </button>
         ))}
@@ -62,20 +62,20 @@ export default function AdminReservations() {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="font-display text-xl">{r.name}</p>
-                    <p className="text-sm text-cocoa-700/70">{new Date(`${r.date}T${r.time}`).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</p>
+                    <p className="text-sm text-forest-700/70">{new Date(`${r.date}T${r.time}`).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</p>
                   </div>
                   <span className={`chip capitalize ${STATUS_STYLES[r.status]}`}>{r.status}</span>
                 </div>
-                <div className="mt-4 space-y-1 text-sm text-cocoa-700/80">
+                <div className="mt-4 space-y-1 text-sm text-forest-700/80">
                   <p className="flex items-center gap-2"><Users size={14} /> {r.guests} guests · {r.occasion}</p>
                   <p className="flex items-center gap-2"><Phone size={14} /> {r.phone}</p>
                   <p className="flex items-center gap-2"><Mail size={14} /> {r.email}</p>
-                  {r.requests && <p className="mt-2 rounded-xl bg-blush-100 p-2">“{r.requests}”</p>}
+                  {r.requests && <p className="mt-2 rounded-xl bg-leaf-100 p-2">“{r.requests}”</p>}
                 </div>
                 {r.status === 'pending' && (
                   <div className="mt-4 flex gap-2">
                     <button onClick={() => update(r, 'confirmed')} className="btn flex-1 bg-sage-400 py-2 text-white hover:bg-sage-500"><Check size={16} /> Confirm</button>
-                    <button onClick={() => update(r, 'cancelled')} className="btn flex-1 py-2 text-blush-600 hover:bg-blush-100"><X size={16} /> Decline</button>
+                    <button onClick={() => update(r, 'cancelled')} className="btn flex-1 py-2 text-leaf-600 hover:bg-leaf-100"><X size={16} /> Decline</button>
                   </div>
                 )}
               </motion.div>

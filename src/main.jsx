@@ -23,12 +23,12 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                   backdropFilter: 'blur(16px)',
                   border: '1px solid rgba(255,255,255,0.9)',
                   borderRadius: '999px',
-                  color: '#33241b',
-                  boxShadow: '0 8px 32px rgba(74,53,40,0.15)',
+                  color: '#163829',
+                  boxShadow: '0 8px 32px rgba(22,56,41,0.15)',
                   fontFamily: 'Inter, sans-serif',
                   fontSize: '14px',
                 },
-                success: { iconTheme: { primary: '#c49a45', secondary: '#fff' } },
+                success: { iconTheme: { primary: '#2e8a56', secondary: '#fff' } },
               }}
             />
           </CartProvider>

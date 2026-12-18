@@ -44,9 +44,9 @@ export default function Contact() {
         {INFO.map(({ icon: Icon, title, lines }, i) => (
           <Reveal key={title} delay={i * 0.08}>
             <motion.div whileHover={{ y: -6 }} className="glass h-full rounded-[2rem] p-6">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blush-200 to-gold-300 text-cocoa-800"><Icon size={22} /></div>
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-leaf-200 to-gold-300 text-forest-800"><Icon size={22} /></div>
               <p className="mt-4 font-display text-xl">{title}</p>
-              {lines.map((l) => <p key={l} className="text-cocoa-700/80">{l}</p>)}
+              {lines.map((l) => <p key={l} className="text-forest-700/80">{l}</p>)}
             </motion.div>
           </Reveal>
         ))}
@@ -77,7 +77,7 @@ export default function Contact() {
             <button disabled={busy} className="btn-gold mt-6 w-full py-4">
               {busy ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />} Send message
             </button>
-            <p className="mt-4 flex items-center justify-center gap-2 text-sm text-cocoa-700/60"><Instagram size={16} /> Or DM us @cafetrianon</p>
+            <p className="mt-4 flex items-center justify-center gap-2 text-sm text-forest-700/60"><Instagram size={16} /> Or DM us @cafetrianon</p>
           </form>
         </Reveal>
         <Reveal delay={0.1}>

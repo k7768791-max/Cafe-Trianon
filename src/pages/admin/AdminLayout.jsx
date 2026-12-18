@@ -59,14 +59,14 @@ export default function AdminLayout() {
         {NAV.map(({ to, label, icon: Icon, end, badge }) => (
           <NavLink key={to} to={to} end={end} className="relative block">
             {({ isActive }) => (
-              <div className={`relative flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${isActive ? 'text-white' : 'text-cocoa-700 hover:bg-white/60'}`}>
+              <div className={`relative flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${isActive ? 'text-white' : 'text-forest-700 hover:bg-white/60'}`}>
                 {isActive && (
-                  <motion.span layoutId="admin-nav" className="absolute inset-0 rounded-2xl bg-gradient-to-br from-cocoa-700 to-cocoa-900 shadow-lg" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />
+                  <motion.span layoutId="admin-nav" className="absolute inset-0 rounded-2xl bg-gradient-to-br from-forest-700 to-forest-900 shadow-lg" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />
                 )}
                 <Icon size={18} className="relative" />
                 <span className="relative flex-1">{label}</span>
                 {badge && pending[badge] > 0 && (
-                  <motion.span key={pending[badge]} initial={{ scale: 0 }} animate={{ scale: 1 }} className="relative rounded-full bg-blush-500 px-2 py-0.5 text-xs text-white">
+                  <motion.span key={pending[badge]} initial={{ scale: 0 }} animate={{ scale: 1 }} className="relative rounded-full bg-leaf-500 px-2 py-0.5 text-xs text-white">
                     {pending[badge]}
                   </motion.span>
                 )}
@@ -75,10 +75,10 @@ export default function AdminLayout() {
           </NavLink>
         ))}
       </nav>
-      <div className="space-y-2 border-t border-cocoa-800/10 pt-4">
+      <div className="space-y-2 border-t border-forest-800/10 pt-4">
         <div className="px-2">
           <p className="truncate text-sm font-semibold">{user?.name}</p>
-          <p className="truncate text-xs text-cocoa-700/60">{user?.email}</p>
+          <p className="truncate text-xs text-forest-700/60">{user?.email}</p>
           {DEMO_MODE && <span className="chip mt-1 bg-amber-100 text-amber-800">Demo mode</span>}
         </div>
         <Link to="/" className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-white/60"><ExternalLink size={16} /> View website</Link>
@@ -87,7 +87,7 @@ export default function AdminLayout() {
             await logOut();
             navigate('/');
           }}
-          className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-blush-600 hover:bg-white/60"
+          className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-leaf-600 hover:bg-white/60"
         >
           <LogOut size={16} /> Sign out
         </button>
@@ -107,7 +107,7 @@ export default function AdminLayout() {
       <AnimatePresence>
         {open && (
           <>
-            <motion.div className="fixed inset-0 z-50 bg-cocoa-900/30 backdrop-blur-sm lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
+            <motion.div className="fixed inset-0 z-50 bg-forest-900/30 backdrop-blur-sm lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
             <motion.aside
               className="glass-strong fixed inset-y-0 left-0 z-50 w-72 rounded-r-[2rem] p-6 lg:hidden"
               initial={{ x: '-100%' }}
@@ -144,8 +144,8 @@ export function AdminHeader({ title, subtitle, children }) {
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
         <p className="font-script text-2xl text-gold-600">Café Trianon</p>
-        <h1 className="font-display text-4xl text-cocoa-900">{title}</h1>
-        {subtitle && <p className="mt-1 text-cocoa-700/70">{subtitle}</p>}
+        <h1 className="font-display text-4xl text-forest-900">{title}</h1>
+        {subtitle && <p className="mt-1 text-forest-700/70">{subtitle}</p>}
       </div>
       <div className="flex flex-wrap gap-2">{children}</div>
     </div>

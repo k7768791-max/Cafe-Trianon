@@ -24,9 +24,9 @@ export default function Messages() {
             <motion.div key={m.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }} className="glass rounded-[1.75rem] p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-display text-lg">{m.subject || 'No subject'}</p>
-                <p className="text-xs text-cocoa-700/60">{new Date(m.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</p>
+                <p className="text-xs text-forest-700/60">{new Date(m.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</p>
               </div>
-              <p className="text-sm text-cocoa-700/70">
+              <p className="text-sm text-forest-700/70">
                 {m.name} · <a className="text-gold-700 hover:underline" href={`mailto:${m.email}`}>{m.email}</a>
               </p>
               <p className="mt-3 whitespace-pre-line font-serif text-lg">{m.message}</p>
