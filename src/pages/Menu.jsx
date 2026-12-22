@@ -8,6 +8,7 @@ import { ease, PageTransition } from '../components/Motion';
 import { Divider } from '../components/Ornaments';
 import { useMenu } from '../context/MenuContext';
 import { CATEGORIES } from '../data/menuData';
+import { useLang } from '../i18n';
 
 const SORTS = {
   featured: { label: 'Recommended', fn: (a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.name.localeCompare(b.name) },
@@ -18,6 +19,7 @@ const SORTS = {
 
 export default function Menu() {
   const { publicItems, loading } = useMenu();
+  const { t, tItem } = useLang();
   const [params, setParams] = useSearchParams();
   const active = CATEGORIES.some((c) => c.id === params.get('category')) ? params.get('category') : 'breakfast';
   const [search, setSearch] = useState('');
@@ -35,9 +37,14 @@ export default function Menu() {
     const q = search.trim().toLowerCase();
     return publicItems
       .filter((i) => i.available !== false)
-      .filter((i) => (q ? `${i.name} ${i.description}`.toLowerCase().includes(q) : i.category === active))
+      .filter((i) => {
+        if (!q) return i.category === active;
+        // Match the original text and, in Arabic, the translated name/description too.
+        const ti = tItem(i);
+        return `${i.name} ${i.description} ${ti.name} ${ti.description}`.toLowerCase().includes(q);
+      })
       .sort(SORTS[sort].fn);
-  }, [publicItems, active, search, sort]);
+  }, [publicItems, active, search, sort, tItem]);
 
   const activeCat = CATEGORIES.find((c) => c.id === active);
 
@@ -45,11 +52,11 @@ export default function Menu() {
     <PageTransition className="pb-10">
       {/* header */}
       <section className="relative overflow-hidden pb-12 pt-36">
-        <div className="absolute -left-20 top-10 h-80 w-80 animate-blob rounded-full bg-blush-300/40 blur-3xl" />
-        <div className="absolute -right-20 top-20 h-80 w-80 animate-blob rounded-full bg-sage-300/40 blur-3xl [animation-delay:3s]" />
+        <div className="absolute -start-20 top-10 h-80 w-80 animate-blob rounded-full bg-blush-300/40 blur-3xl" />
+        <div className="absolute -end-20 top-20 h-80 w-80 animate-blob rounded-full bg-sage-300/40 blur-3xl [animation-delay:3s]" />
         <div className="relative mx-auto max-w-4xl px-6 text-center">
           <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="eyebrow">
-            La Carte
+            {t('La Carte')}
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -57,10 +64,10 @@ export default function Menu() {
             transition={{ delay: 0.1, duration: 0.7, ease }}
             className="font-display text-5xl text-cocoa-900 md:text-7xl"
           >
-            Our Menu
+            {t('Our Menu')}
           </motion.h1>
           <Divider className="mt-4" />
-          <p className="mt-4 font-serif text-xl text-cocoa-700/80">All prices in Bahraini Dinar (BHD), inclusive of VAT.</p>
+          <p className="mt-4 font-serif text-xl text-cocoa-700/80">{t('All prices in Bahraini Dinar (BHD), inclusive of VAT.')}</p>
         </div>
       </section>
 
@@ -89,7 +96,7 @@ export default function Menu() {
                     />
                   )}
                   <span className="relative text-lg">{c.icon}</span>
-                  <span className="relative">{c.label}</span>
+                  <span className="relative">{t(c.label)}</span>
                   <span className={`relative rounded-full px-2 text-xs ${isActive ? 'bg-white/25' : 'bg-blush-100'}`}>{counts[c.id] || 0}</span>
                 </button>
               );
@@ -97,25 +104,25 @@ export default function Menu() {
           </div>
           <div className="mt-3 flex flex-col gap-3 sm:flex-row">
             <div className="relative flex-1">
-              <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-cocoa-700/50" />
+              <Search size={18} className="absolute start-4 top-1/2 -translate-y-1/2 text-cocoa-700/50" />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search the whole menu: croissant, chocolat, latte…"
-                className="input rounded-full pl-11"
+                placeholder={t('Search the whole menu: croissant, chocolat, latte…')}
+                className="input rounded-full ps-11"
               />
               {search && (
-                <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 hover:bg-white" aria-label="Clear search">
+                <button onClick={() => setSearch('')} className="absolute end-3 top-1/2 -translate-y-1/2 rounded-full p-1 hover:bg-white" aria-label={t('Clear search')}>
                   <X size={16} />
                 </button>
               )}
             </div>
             <div className="relative">
-              <ArrowDownUp size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-cocoa-700/50" />
-              <select value={sort} onChange={(e) => setSort(e.target.value)} className="input cursor-pointer appearance-none rounded-full pl-10 pr-8 sm:w-56">
+              <ArrowDownUp size={16} className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-cocoa-700/50" />
+              <select value={sort} onChange={(e) => setSort(e.target.value)} className="input cursor-pointer appearance-none rounded-full pe-8 ps-10 sm:w-56">
                 {Object.entries(SORTS).map(([k, v]) => (
                   <option key={k} value={k}>
-                    {v.label}
+                    {t(v.label)}
                   </option>
                 ))}
               </select>
@@ -136,12 +143,12 @@ export default function Menu() {
             className="mb-8 flex items-end justify-between"
           >
             <div>
-              <p className="font-script text-3xl text-gold-600">{search ? 'Résultats' : activeCat.french}</p>
+              <p className="font-script text-3xl text-gold-600">{search ? t('Résultats') : t(activeCat.french)}</p>
               <h2 className="font-display text-3xl text-cocoa-900">
-                {search ? `Results for “${search}”` : activeCat.label}
+                {search ? t('Results for “{q}”', { q: search }) : t(activeCat.label)}
               </h2>
             </div>
-            <p className="text-sm text-cocoa-700/60">{visible.length} items</p>
+            <p className="text-sm text-cocoa-700/60">{t('{n} items', { n: visible.length })}</p>
           </motion.div>
         </AnimatePresence>
 
@@ -150,8 +157,8 @@ export default function Menu() {
         ) : visible.length === 0 ? (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass rounded-[2rem] py-20 text-center">
             <p className="text-5xl">🥐</p>
-            <p className="mt-4 font-display text-2xl">Nothing here yet</p>
-            <p className="mt-1 font-serif text-lg text-cocoa-700/70">Try another category or search term.</p>
+            <p className="mt-4 font-display text-2xl">{t('Nothing here yet')}</p>
+            <p className="mt-1 font-serif text-lg text-cocoa-700/70">{t('Try another category or search term.')}</p>
           </motion.div>
         ) : (
           <motion.div layout className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

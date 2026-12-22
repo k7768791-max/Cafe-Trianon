@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMenu } from '../../context/MenuContext';
 import { CATEGORIES } from '../../data/menuData';
+import { useLang } from '../../i18n';
 import api, { STATUS_STYLES } from '../../services/api';
 import { formatBHD } from '../../utils/currency';
 import { AdminHeader } from './AdminLayout';
@@ -22,6 +23,7 @@ const isToday = (ms) => new Date(ms).toDateString() === new Date().toDateString(
 
 export default function Dashboard() {
   const { items } = useMenu();
+  const { t, formatDate, tItem } = useLang();
   const [orders, setOrders] = useState([]);
 
   useEffect(() => api.subscribeOrders((list) => setOrders(list), {}, () => {}), []);
@@ -76,7 +78,7 @@ export default function Dashboard() {
 
   return (
     <div>
-      <AdminHeader title="Bonjour 👋" subtitle="Here’s what’s happening at the café today." />
+      <AdminHeader title={t('Bonjour 👋')} subtitle={t('Here’s what’s happening at the café today.')} />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {CARDS.map(({ label, value, icon: Icon, color, money }, i) => (
@@ -88,9 +90,9 @@ export default function Dashboard() {
             whileHover={{ y: -4 }}
             className="glass relative overflow-hidden rounded-[2rem] p-6"
           >
-            <div className={`absolute -right-6 -top-6 h-24 w-24 rounded-full bg-gradient-to-br ${color} opacity-70 blur-xl`} />
+            <div className={`absolute -end-6 -top-6 h-24 w-24 rounded-full bg-gradient-to-br ${color} opacity-70 blur-xl`} />
             <div className={`relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${color}`}><Icon size={22} /></div>
-            <p className="relative mt-4 text-sm text-cocoa-700/70">{label}</p>
+            <p className="relative mt-4 text-sm text-cocoa-700/70">{t(label)}</p>
             <p className="relative font-display text-3xl text-cocoa-900">
               <Counter value={value} format={money ? (v) => formatBHD(v) : undefined} />
             </p>
@@ -101,8 +103,8 @@ export default function Dashboard() {
       <div className="mt-6 grid gap-6 xl:grid-cols-3">
         <div className="glass rounded-[2rem] p-6 xl:col-span-2">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-2xl">Revenue · last 7 days</h2>
-            <p className="text-sm text-cocoa-700/60">All time: <b>{formatBHD(stats.totalRevenue)}</b></p>
+            <h2 className="font-display text-2xl">{t('Revenue · last 7 days')}</h2>
+            <p className="text-sm text-cocoa-700/60">{t('All time:')} <b>{formatBHD(stats.totalRevenue)}</b></p>
           </div>
           <div className="mt-8 flex h-56 items-end gap-3">
             {week.map((d, i) => (
@@ -118,21 +120,21 @@ export default function Dashboard() {
                     {formatBHD(d.total)}
                   </span>
                 </div>
-                <span className="text-xs text-cocoa-700/60">{d.date.toLocaleDateString('en-GB', { weekday: 'short' })}</span>
+                <span className="text-xs text-cocoa-700/60">{formatDate(d.date, { weekday: 'short' })}</span>
               </div>
             ))}
           </div>
         </div>
 
         <div className="glass rounded-[2rem] p-6">
-          <h2 className="font-display text-2xl">Best sellers</h2>
+          <h2 className="font-display text-2xl">{t('Best sellers')}</h2>
           {topItems.length === 0 ? (
-            <p className="mt-6 text-sm text-cocoa-700/60">No orders yet. Place one from the menu to see stats.</p>
+            <p className="mt-6 text-sm text-cocoa-700/60">{t('No orders yet. Place one from the menu to see stats.')}</p>
           ) : (
             <ul className="mt-5 space-y-4">
               {topItems.map(([name, qty], i) => (
                 <li key={name}>
-                  <div className="flex justify-between text-sm"><span className="font-medium">{name}</span><span>{qty} sold</span></div>
+                  <div className="flex justify-between text-sm"><span className="font-medium">{tItem({ name }).name}</span><span>{t('{n} sold', { n: qty })}</span></div>
                   <div className="mt-1 h-2 overflow-hidden rounded-full bg-cocoa-800/10">
                     <motion.div className="h-full rounded-full bg-gradient-to-r from-sage-400 to-gold-400" initial={{ width: 0 }} animate={{ width: `${(qty / topItems[0][1]) * 100}%` }} transition={{ delay: i * 0.1, duration: 0.8 }} />
                   </div>
@@ -140,10 +142,10 @@ export default function Dashboard() {
               ))}
             </ul>
           )}
-          <h3 className="mt-8 font-display text-lg">Menu by category</h3>
+          <h3 className="mt-8 font-display text-lg">{t('Menu by category')}</h3>
           <div className="mt-3 flex flex-wrap gap-2">
             {CATEGORIES.map((c) => (
-              <span key={c.id} className="chip bg-white/70">{c.icon} {c.label} · {items.filter((i) => i.category === c.id).length}</span>
+              <span key={c.id} className="chip bg-white/70">{c.icon} {t(c.label)} · {items.filter((i) => i.category === c.id).length}</span>
             ))}
           </div>
         </div>
@@ -151,25 +153,25 @@ export default function Dashboard() {
 
       <div className="glass mt-6 rounded-[2rem] p-6">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-2xl">Recent orders</h2>
-          <Link to="/admin/orders" className="flex items-center gap-1 text-sm font-medium text-gold-700 hover:underline">View all <ArrowRight size={14} /></Link>
+          <h2 className="font-display text-2xl">{t('Recent orders')}</h2>
+          <Link to="/admin/orders" className="flex items-center gap-1 text-sm font-medium text-gold-700 hover:underline">{t('View all')} <ArrowRight size={14} className="rtl:-scale-x-100" /></Link>
         </div>
         {recent.length === 0 ? (
-          <p className="mt-6 text-sm text-cocoa-700/60">No orders yet.</p>
+          <p className="mt-6 text-sm text-cocoa-700/60">{t('No orders yet.')}</p>
         ) : (
           <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[560px] text-left text-sm">
+            <table className="w-full min-w-[560px] text-start text-sm">
               <thead className="text-xs uppercase tracking-wider text-cocoa-700/60">
-                <tr><th className="py-2">Order</th><th>Customer</th><th>Type</th><th>Total</th><th>Status</th></tr>
+                <tr><th className="py-2">{t('Order')}</th><th>{t('Customer')}</th><th>{t('Type')}</th><th>{t('Total')}</th><th>{t('Status')}</th></tr>
               </thead>
               <tbody>
                 {recent.map((o) => (
                   <tr key={o.id} className="border-t border-cocoa-800/5">
                     <td className="py-3 font-medium">#{o.id.slice(-6).toUpperCase()}</td>
                     <td>{o.customerName}</td>
-                    <td className="capitalize">{o.type}</td>
+                    <td className="capitalize">{t(o.type)}</td>
                     <td>{formatBHD(o.total)}</td>
-                    <td><span className={`chip capitalize ${STATUS_STYLES[o.status]}`}>{o.status}</span></td>
+                    <td><span className={`chip capitalize ${STATUS_STYLES[o.status]}`}>{t(o.status)}</span></td>
                   </tr>
                 ))}
               </tbody>

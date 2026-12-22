@@ -74,7 +74,7 @@
 }
 .float-field input:focus { @apply border-gold-300 bg-white/25 ring-4 ring-gold-300/20; }
 .float-field label {
-  @apply absolute left-4 top-4 text-white/70 text-sm pointer-events-none transition-all duration-200;
+  @apply absolute start-4 top-4 text-white/70 text-sm pointer-events-none transition-all duration-200;
 }
 .float-field input:focus + label,
 .float-field input:not(:placeholder-shown) + label {
@@ -87,3 +87,15 @@
     linear-gradient(115deg, transparent 40%, rgba(196, 154, 69, 0.08) 41%, transparent 43%),
     linear-gradient(65deg, transparent 60%, rgba(201, 106, 131, 0.07) 61%, transparent 63%);
 }
+
+/* ── Arabic / right-to-left ─────────────────────────────────────────────
+   Letter-spacing breaks the joins between Arabic letters, and Arabic fonts
+   have no true italics, so both are neutralised in RTL mode. */
+[dir='rtl'] body *:not(svg):not(svg *) { letter-spacing: 0 !important; }
+[dir='rtl'] .italic { font-style: normal; }
+[dir='rtl'] body { line-height: 1.7; }
+[dir='rtl'] .font-script { line-height: 1.5; }
+/* Phone numbers, emails and prices keep left-to-right order inside RTL text. */
+[dir='rtl'] input[type='email'],
+[dir='rtl'] input[type='tel'],
+[dir='rtl'] input[type='password'] { direction: ltr; text-align: right; }

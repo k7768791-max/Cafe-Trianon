@@ -3,9 +3,11 @@ import { ArrowLeft, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import LanguageSwitcher from '../components/LanguageSwitcher';
 import { ease } from '../components/Motion';
 import { Logo } from '../components/Ornaments';
 import { useAuth } from '../context/AuthContext';
+import { useLang } from '../i18n';
 import { DEMO_ADMIN, DEMO_MODE } from '../services/api';
 
 const BACKGROUNDS = {
@@ -50,7 +52,7 @@ function Field({ id, label, type = 'text', value, onChange, autoComplete, childr
       </div>
       <AnimatePresence>
         {error && (
-          <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mt-1 pl-2 text-xs text-rose-200">
+          <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mt-1 ps-2 text-xs text-rose-200">
             {error}
           </motion.p>
         )}
@@ -67,6 +69,8 @@ const reveal = {
 
 export default function AuthPage({ mode }) {
   const isLogin = mode === 'login';
+  const { t, isRTL } = useLang();
+  const s = isRTL ? -1 : 1;
   const { signIn, signUp, signInWithGoogle, resetPassword } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -109,14 +113,14 @@ export default function AuthPage({ mode }) {
     try {
       if (isLogin) {
         await signIn({ email: form.email.trim(), password: form.password, remember });
-        toast.success('Bon retour! Welcome back.');
+        toast.success(t('Bon retour! Welcome back.'));
       } else {
         await signUp({ name: form.name.trim(), email: form.email.trim(), password: form.password });
-        toast.success(`Bienvenue, ${form.name.split(' ')[0]}! Your account is ready.`);
+        toast.success(t('Bienvenue, {name}! Your account is ready.', { name: form.name.split(' ')[0] }));
       }
       // GuestRoute redirects automatically once the user is set.
     } catch (err) {
-      toast.error(err.message);
+      toast.error(t(err.message));
       setBusy(false);
     }
   };
@@ -124,9 +128,9 @@ export default function AuthPage({ mode }) {
   const google = async () => {
     try {
       await signInWithGoogle();
-      toast.success('Signed in with Google');
+      toast.success(t('Signed in with Google'));
     } catch (err) {
-      toast.error(err.message);
+      toast.error(t(err.message));
     }
   };
 
@@ -137,9 +141,9 @@ export default function AuthPage({ mode }) {
     }
     try {
       await resetPassword(form.email.trim());
-      toast.success('Password reset email sent ✉️');
+      toast.success(t('Password reset email sent ✉️'));
     } catch (err) {
-      toast.error(err.message);
+      toast.error(t(err.message));
     }
   };
 
@@ -168,31 +172,32 @@ export default function AuthPage({ mode }) {
       </AnimatePresence>
       <div className="absolute inset-0 bg-gradient-to-br from-cocoa-900/80 via-blush-600/40 to-cocoa-900/85 backdrop-blur-[3px]" />
       {/* animated light blobs */}
-      <div className="absolute -left-24 top-10 h-[28rem] w-[28rem] animate-blob rounded-full bg-blush-400/40 mix-blend-screen blur-3xl" />
-      <div className="absolute -bottom-24 right-0 h-[30rem] w-[30rem] animate-blob rounded-full bg-gold-400/30 mix-blend-screen blur-3xl [animation-delay:3s]" />
+      <div className="absolute -start-24 top-10 h-[28rem] w-[28rem] animate-blob rounded-full bg-blush-400/40 mix-blend-screen blur-3xl" />
+      <div className="absolute -bottom-24 end-0 h-[30rem] w-[30rem] animate-blob rounded-full bg-gold-400/30 mix-blend-screen blur-3xl [animation-delay:3s]" />
       <div className="absolute left-1/2 top-1/3 h-72 w-72 animate-blob rounded-full bg-sage-300/30 mix-blend-screen blur-3xl [animation-delay:6s]" />
 
-      <Link to="/" className="glass-dark absolute left-4 top-4 z-10 flex items-center gap-2 rounded-full px-4 py-2 text-sm transition hover:bg-white/20 md:left-8 md:top-8">
-        <ArrowLeft size={16} /> Back to café
+      <Link to="/" className="glass-dark absolute start-4 top-4 z-10 flex items-center gap-2 rounded-full px-4 py-2 text-sm transition hover:bg-white/20 md:start-8 md:top-8">
+        <ArrowLeft size={16} className="rtl:-scale-x-100" /> {t('Back to café')}
       </Link>
+      <LanguageSwitcher variant="light" className="!absolute end-4 top-4 z-10 md:end-8 md:top-8" />
 
       <div className="relative z-10 grid w-full max-w-6xl items-center gap-12 lg:grid-cols-2">
         {/* left: brand copy */}
         <motion.div
-          initial={{ opacity: 0, x: -40 }}
+          initial={{ opacity: 0, x: -40 * s }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.2, duration: 0.9, ease }}
           className="hidden text-white lg:block"
         >
           <Logo className="h-20 w-20" light />
-          <p className="mt-8 font-script text-5xl text-gold-300">{isLogin ? 'Bon retour' : 'Rejoignez-nous'}</p>
+          <p className="mt-8 font-script text-5xl text-gold-300">{isLogin ? t('Bon retour') : t('Rejoignez-nous')}</p>
           <h1 className="mt-2 font-display text-6xl leading-tight">
-            {isLogin ? 'Welcome back to Café Trianon' : 'Become part of the Trianon family'}
+            {isLogin ? t('Welcome back to Café Trianon') : t('Become part of the Trianon family')}
           </h1>
           <p className="mt-6 max-w-md font-serif text-2xl text-white/80">
             {isLogin
-              ? 'Sign in to reorder your favourites, track your orders and manage your table bookings.'
-              : 'Create an account to order ahead, save your favourites and reserve your table in seconds.'}
+              ? t('Sign in to reorder your favourites, track your orders and manage your table bookings.')
+              : t('Create an account to order ahead, save your favourites and reserve your table in seconds.')}
           </p>
         </motion.div>
 
@@ -229,15 +234,15 @@ export default function AuthPage({ mode }) {
                   {mode === m && (
                     <motion.span layoutId="auth-toggle" className="absolute inset-0 rounded-full bg-white shadow-lg" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />
                   )}
-                  <span className="relative">{m === 'login' ? 'Sign in' : 'Create account'}</span>
+                  <span className="relative">{m === 'login' ? t('Sign in') : t('Create account')}</span>
                 </button>
               ))}
             </div>
 
             <AnimatePresence mode="wait">
-              <motion.div key={mode} initial={{ opacity: 0, x: isLogin ? -20 : 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: isLogin ? 20 : -20 }} transition={{ duration: 0.3 }}>
-                <h2 className="mt-8 font-display text-3xl text-white">{isLogin ? 'Sign in' : 'Create your account'}</h2>
-                <p className="mt-1 text-sm text-white/70">{isLogin ? 'Enter your details to continue.' : 'It only takes a moment.'}</p>
+              <motion.div key={mode} initial={{ opacity: 0, x: (isLogin ? -20 : 20) * s }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: (isLogin ? 20 : -20) * s }} transition={{ duration: 0.3 }}>
+                <h2 className="mt-8 font-display text-3xl text-white">{isLogin ? t('Sign in') : t('Create your account')}</h2>
+                <p className="mt-1 text-sm text-white/70">{isLogin ? t('Enter your details to continue.') : t('It only takes a moment.')}</p>
               </motion.div>
             </AnimatePresence>
 
@@ -245,23 +250,23 @@ export default function AuthPage({ mode }) {
               <AnimatePresence initial={false}>
                 {!isLogin && (
                   <motion.div key="name" {...reveal}>
-                    <Field id="name" label="Full name" value={form.name} onChange={set('name')} autoComplete="name" error={errors.name} />
+                    <Field id="name" label={t('Full name')} value={form.name} onChange={set('name')} autoComplete="name" error={errors.name && t(errors.name)} />
                   </motion.div>
                 )}
               </AnimatePresence>
 
-              <Field id="email" label="Email address" type="email" value={form.email} onChange={set('email')} autoComplete="email" error={errors.email} />
+              <Field id="email" label={t('Email address')} type="email" value={form.email} onChange={set('email')} autoComplete="email" error={errors.email && t(errors.email)} />
 
               <Field
                 id="password"
-                label="Password"
+                label={t('Password')}
                 type={showPw ? 'text' : 'password'}
                 value={form.password}
                 onChange={set('password')}
                 autoComplete={isLogin ? 'current-password' : 'new-password'}
-                error={errors.password}
+                error={errors.password && t(errors.password)}
               >
-                <button type="button" onClick={() => setShowPw((v) => !v)} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white" aria-label="Toggle password visibility">
+                <button type="button" onClick={() => setShowPw((v) => !v)} className="absolute end-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white" aria-label={t('Toggle password visibility')}>
                   {showPw ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </Field>
@@ -281,10 +286,10 @@ export default function AuthPage({ mode }) {
                             />
                           ))}
                         </div>
-                        <p className="mt-1 text-xs text-white/70">Strength: {STRENGTH[strength].label}</p>
+                        <p className="mt-1 text-xs text-white/70">{t('Strength: {level}', { level: t(STRENGTH[strength].label) })}</p>
                       </div>
                     )}
-                    <Field id="confirm" label="Confirm password" type={showPw ? 'text' : 'password'} value={form.confirm} onChange={set('confirm')} autoComplete="new-password" error={errors.confirm} />
+                    <Field id="confirm" label={t('Confirm password')} type={showPw ? 'text' : 'password'} value={form.confirm} onChange={set('confirm')} autoComplete="new-password" error={errors.confirm && t(errors.confirm)} />
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -293,21 +298,21 @@ export default function AuthPage({ mode }) {
                 <div className="flex items-center justify-between text-sm text-white/80">
                   <label className="flex cursor-pointer items-center gap-2">
                     <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="h-4 w-4 accent-gold-500" />
-                    Remember me
+                    {t('Remember me')}
                   </label>
                   <button type="button" onClick={forgot} className="hover:text-gold-300">
-                    Forgot password?
+                    {t('Forgot password?')}
                   </button>
                 </div>
               )}
 
               <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} type="submit" disabled={busy} className="btn-gold w-full py-4 text-base">
                 {busy && <Loader2 size={18} className="animate-spin" />}
-                {isLogin ? 'Sign in' : 'Create account'}
+                {isLogin ? t('Sign in') : t('Create account')}
               </motion.button>
 
               <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-white/50">
-                <span className="h-px flex-1 bg-white/20" /> or <span className="h-px flex-1 bg-white/20" />
+                <span className="h-px flex-1 bg-white/20" /> {t('or')} <span className="h-px flex-1 bg-white/20" />
               </div>
 
               <motion.button
@@ -317,7 +322,7 @@ export default function AuthPage({ mode }) {
                 onClick={google}
                 className="btn w-full border border-white/30 bg-white/90 py-3.5 text-cocoa-900 hover:bg-white"
               >
-                <GoogleIcon /> Continue with Google
+                <GoogleIcon /> {t('Continue with Google')}
               </motion.button>
             </form>
 
@@ -325,17 +330,18 @@ export default function AuthPage({ mode }) {
               <button
                 type="button"
                 onClick={() => setForm((f) => ({ ...f, email: DEMO_ADMIN.email, password: DEMO_ADMIN.password }))}
-                className="relative mt-6 w-full rounded-2xl border border-dashed border-gold-300/60 bg-white/5 p-3 text-left text-xs text-white/80 transition hover:bg-white/10"
+                className="relative mt-6 w-full rounded-2xl border border-dashed border-gold-300/60 bg-white/5 p-3 text-start text-xs text-white/80 transition hover:bg-white/10"
               >
-                <span className="font-semibold text-gold-300">Demo admin:</span> {DEMO_ADMIN.email} / {DEMO_ADMIN.password}
-                <span className="block text-white/50">Tap to fill in the form</span>
+                <span className="font-semibold text-gold-300">{t('Demo admin:')}</span>{' '}
+                <span dir="ltr">{DEMO_ADMIN.email} / {DEMO_ADMIN.password}</span>
+                <span className="block text-white/50">{t('Tap to fill in the form')}</span>
               </button>
             )}
 
             <p className="relative mt-6 text-center text-sm text-white/70">
-              {isLogin ? 'New to Café Trianon? ' : 'Already have an account? '}
+              {isLogin ? t('New to Café Trianon?') : t('Already have an account?')}{' '}
               <Link to={isLogin ? '/signup' : '/login'} replace state={location.state} className="font-semibold text-gold-300 hover:underline">
-                {isLogin ? 'Create an account' : 'Sign in'}
+                {isLogin ? t('Create an account') : t('Sign in')}
               </Link>
             </p>
           </motion.div>

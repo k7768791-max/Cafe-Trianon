@@ -2,9 +2,11 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { useLang } from '../i18n';
 import { ease } from './Motion';
 
 export default function Modal({ open, onClose, title, children, maxWidth = 'max-w-2xl' }) {
+  const { t } = useLang();
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (e) => e.key === 'Escape' && onClose();
@@ -38,7 +40,7 @@ export default function Modal({ open, onClose, title, children, maxWidth = 'max-
           >
             <div className="mb-6 flex items-center justify-between">
               <h3 className="font-display text-2xl text-cocoa-900">{title}</h3>
-              <button onClick={onClose} className="rounded-full p-2 transition hover:rotate-90 hover:bg-white/80" aria-label="Close">
+              <button onClick={onClose} className="rounded-full p-2 transition hover:rotate-90 hover:bg-white/80" aria-label={t('Close')}>
                 <X size={20} />
               </button>
             </div>

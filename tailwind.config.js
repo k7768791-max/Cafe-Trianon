@@ -11,10 +11,10 @@ export default {
         cocoa: { 700: '#4a3528', 800: '#33241b', 900: '#1f1510' },
       },
       fontFamily: {
-        display: ['"Playfair Display"', 'serif'],
-        serif: ['"Cormorant Garamond"', 'serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        script: ['"Great Vibes"', 'cursive'],
+        display: ['"Playfair Display"', 'Amiri', 'serif'],
+        serif: ['"Cormorant Garamond"', 'Amiri', 'serif'],
+        sans: ['Inter', 'Tajawal', 'system-ui', 'sans-serif'],
+        script: ['"Great Vibes"', '"Aref Ruqaa"', 'cursive'],
       },
       boxShadow: {
         glass: '0 8px 32px rgba(74, 53, 40, 0.12), inset 0 1px 0 rgba(255,255,255,0.5)',

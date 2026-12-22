@@ -5,6 +5,8 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { useLang } from '../i18n';
+import LanguageSwitcher from './LanguageSwitcher';
 import { Logo } from './Ornaments';
 import { ease } from './Motion';
 
@@ -19,6 +21,8 @@ const LINKS = [
 export default function Navbar() {
   const { user, isAdmin, logOut } = useAuth();
   const { count, openBag } = useCart();
+  const { t, isRTL } = useLang();
+  const s = isRTL ? -1 : 1;
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userOpen, setUserOpen] = useState(false);
@@ -50,7 +54,7 @@ export default function Navbar() {
 
   const handleLogout = async () => {
     await logOut();
-    toast.success('À bientôt! You have been signed out.');
+    toast.success(t('À bientôt! You have been signed out.'));
     navigate('/');
   };
 
@@ -69,9 +73,9 @@ export default function Navbar() {
         <Link to="/" className="flex items-center gap-3">
           <Logo className="h-10 w-10 transition-transform duration-500 hover:rotate-12" light={transparent} />
           <div className="leading-none">
-            <span className={`block font-display text-xl font-semibold ${textColor}`}>Café Trianon</span>
+            <span className={`block font-display text-xl font-semibold ${textColor}`}>{t('Café Trianon')}</span>
             <span className={`block font-serif text-xs italic tracking-widest ${transparent ? 'text-gold-300' : 'text-gold-600'}`}>
-              salon de thé · Bahrain
+              {t('salon de thé · Bahrain')}
             </span>
           </div>
         </Link>
@@ -79,7 +83,7 @@ export default function Navbar() {
         <ul className="hidden items-center gap-1 lg:flex">
           {LINKS.map((l) => (
             <li key={l.to}>
-              <NavLink to={l.to} end={l.to === '/'} className={`relative px-4 py-2 text-sm font-medium ${textColor}`}>
+              <NavLink to={l.to} end={l.to === '/'} className={`relative px-3 py-2 text-sm font-medium xl:px-4 ${textColor}`}>
                 {({ isActive }) => (
                   <>
                     {isActive && (
@@ -89,7 +93,7 @@ export default function Navbar() {
                         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                       />
                     )}
-                    <span className="relative">{l.label}</span>
+                    <span className="relative">{t(l.label)}</span>
                   </>
                 )}
               </NavLink>
@@ -98,12 +102,16 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <div className="hidden lg:block">
+            <LanguageSwitcher variant={transparent ? 'light' : 'default'} className="[&>svg]:hidden xl:[&>svg]:block" />
+          </div>
+
           <motion.button
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.92 }}
             onClick={openBag}
             className={`relative rounded-full p-2.5 transition ${transparent ? 'bg-white/15 text-white' : 'bg-blush-100 text-cocoa-800'}`}
-            aria-label="Open bag"
+            aria-label={t('Open bag')}
           >
             <ShoppingBag size={20} />
             <AnimatePresence>
@@ -114,7 +122,7 @@ export default function Navbar() {
                   animate={{ scale: 1 }}
                   exit={{ scale: 0 }}
                   transition={{ type: 'spring', stiffness: 500, damping: 15 }}
-                  className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold-500 px-1 text-[11px] font-bold text-white"
+                  className="absolute -end-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold-500 px-1 text-[11px] font-bold text-white"
                 >
                   {count}
                 </motion.span>
@@ -127,7 +135,7 @@ export default function Navbar() {
               <button
                 onClick={() => setUserOpen((v) => !v)}
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-gold-300 to-gold-600 font-display text-lg text-white shadow-md transition hover:shadow-glow"
-                aria-label="Account menu"
+                aria-label={t('Account menu')}
               >
                 {(user.name || user.email || '?')[0].toUpperCase()}
               </button>
@@ -138,23 +146,23 @@ export default function Navbar() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -8, scale: 0.95 }}
                     transition={{ duration: 0.2 }}
-                    className="glass-strong absolute right-0 mt-3 w-60 origin-top-right overflow-hidden rounded-2xl p-2"
+                    className="glass-strong absolute end-0 mt-3 w-60 origin-top-right overflow-hidden rounded-2xl p-2 rtl:origin-top-left"
                   >
                     <div className="border-b border-cocoa-800/10 px-3 py-2">
                       <p className="font-display text-cocoa-900">{user.name}</p>
                       <p className="truncate text-xs text-cocoa-700/60">{user.email}</p>
-                      {isAdmin && <span className="chip mt-1 bg-gold-300/40 text-gold-700">Administrator</span>}
+                      {isAdmin && <span className="chip mt-1 bg-gold-300/40 text-gold-700">{t('Administrator')}</span>}
                     </div>
                     {isAdmin && (
                       <Link to="/admin" className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-blush-100">
-                        <LayoutDashboard size={16} /> Admin dashboard
+                        <LayoutDashboard size={16} /> {t('Admin dashboard')}
                       </Link>
                     )}
                     <Link to="/my-orders" className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-blush-100">
-                      <Receipt size={16} /> My orders & bookings
+                      <Receipt size={16} /> {t('My orders & bookings')}
                     </Link>
                     <button onClick={handleLogout} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-blush-600 hover:bg-blush-100">
-                      <LogOut size={16} /> Sign out
+                      <LogOut size={16} className="rtl:-scale-x-100" /> {t('Sign out')}
                     </button>
                   </motion.div>
                 )}
@@ -167,14 +175,14 @@ export default function Navbar() {
                 transparent ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-cocoa-800 text-cream-50 hover:bg-cocoa-900'
               }`}
             >
-              <User size={16} /> Sign in
+              <User size={16} /> {t('Sign in')}
             </Link>
           )}
 
           <button
             className={`rounded-full p-2.5 lg:hidden ${transparent ? 'text-white' : 'text-cocoa-800'}`}
             onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Toggle menu"
+            aria-label={t('Toggle menu')}
           >
             {mobileOpen ? <X size={22} /> : <MenuIcon size={22} />}
           </button>
@@ -192,7 +200,7 @@ export default function Navbar() {
           >
             <ul className="p-3">
               {LINKS.map((l, i) => (
-                <motion.li key={l.to} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }}>
+                <motion.li key={l.to} initial={{ opacity: 0, x: -20 * s }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }}>
                   <NavLink
                     to={l.to}
                     end={l.to === '/'}
@@ -200,14 +208,18 @@ export default function Navbar() {
                       `block rounded-2xl px-4 py-3 font-display text-lg ${isActive ? 'bg-blush-100 text-blush-600' : 'text-cocoa-800'}`
                     }
                   >
-                    {l.label}
+                    {t(l.label)}
                   </NavLink>
                 </motion.li>
               ))}
+              <li className="mt-2 flex items-center justify-between gap-3 px-4 py-2">
+                <span className="text-sm font-medium text-cocoa-700/80">{t('Language')}</span>
+                <LanguageSwitcher />
+              </li>
               {!user && (
                 <li className="mt-2 grid grid-cols-2 gap-2 px-1">
-                  <Link to="/login" className="btn-ghost">Sign in</Link>
-                  <Link to="/signup" className="btn-gold">Join us</Link>
+                  <Link to="/login" className="btn-ghost">{t('Sign in')}</Link>
+                  <Link to="/signup" className="btn-gold">{t('Join us')}</Link>
                 </li>
               )}
             </ul>

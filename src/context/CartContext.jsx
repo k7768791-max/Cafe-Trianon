@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import toast from 'react-hot-toast';
+import { getLang, translate } from '../i18n';
+import { localizeMenuItem } from '../i18n/menuAr';
 import { roundBHD } from '../utils/currency';
 import { isDataUrl } from '../utils/image';
 
@@ -32,7 +34,10 @@ export function CartProvider({ children }) {
         { id: product.id, name: product.name, price: product.price, imageUrl: isDataUrl(product.imageUrl) ? '' : product.imageUrl, category: product.category, qty },
       ];
     });
-    if (!silent) toast.success(`${product.name} added to your bag`, { icon: '🛍️' });
+    if (!silent) {
+      const name = getLang() === 'ar' ? localizeMenuItem(product).name : product.name;
+      toast.success(translate('{name} added to your bag', { name }), { icon: '🛍️' });
+    }
   }, []);
 
   const setQty = useCallback((id, qty) => {
